@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성녀님을 위해 회귀한다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 이터널 아카데미 설정집과 같은 결 — 조용하고 엄숙한 성전의 밤
+   IDEA: 성당의 금박 필사본·성유물 목록처럼 넘겨 보는 설정집
+   PICTURE: 성당 속 성녀 셀린이 첫 화면을 채우고, 대륙 지도와 인물 카드가 이어짐
+   COLOUR/TYPE: 깊은 남색 바탕 + 금빛 선, 보라 마석 포인트 / Cinzel + Noto Serif KR + Noto Sans KR
+   LAYOUT: 고정 상단 메뉴 → 히어로 → 이야기 → 대륙 지도 → 인물 도감(나라 필터·팝업) → 푸터 */
+:root{--bg:#060a15;--bg2:#0c1328;--panel:rgba(14,20,40,.78);--panel2:rgba(20,28,54,.92);--line:rgba(216,181,106,.26);--line2:rgba(216,181,106,.55);--gold:#d8b56a;--gold2:#f2dca4;--ivory:#f3eee2;--muted:#a6aec4;--dim:#6f7894;--crystal:#a07fe6;--serif:'Noto Serif KR',serif;--sans:'Noto Sans KR',system-ui,sans-serif;--cin:'Cinzel','Noto Serif KR',serif;--r:14px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.7 var(--sans);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 32%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 44% 72%,#f2dca466 50%,transparent),radial-gradient(1px 1px at 90% 84%,#fff5 50%,transparent),radial-gradient(1px 1px at 24% 90%,#fff4 50%,transparent);z-index:0}
+a{color:inherit}
+.band{position:relative;z-index:1;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{text-align:center;margin-bottom:44px}
+.eye{font:500 12px/1 var(--cin);letter-spacing:.32em;color:var(--gold)}
+.head h2{font:700 clamp(30px,4.4vw,42px)/1.2 var(--serif);margin:16px 0 12px;text-wrap:balance}
+.head p{color:var(--muted);margin:0 auto;max-width:640px;font-size:15px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;color:var(--gold)}
+.orn::before,.orn::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:linear-gradient(#060a15ee,#060a15aa);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:.4s}
+nav.top.on{transform:none}
+nav.top .logo{font:500 14px var(--cin);letter-spacing:.18em;color:var(--gold2);text-decoration:none;white-space:nowrap}
+nav.top ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav.top ul a{font:400 14px var(--serif);color:var(--muted);text-decoration:none;letter-spacing:.06em;padding:6px 0;border-bottom:1px solid transparent}
+nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
+@media(max-width:700px){nav.top{flex-direction:column;align-items:flex-start;gap:6px;padding-block:10px}nav.top ul{gap:2px 16px}nav.top ul a{font-size:13px}}
+</style>
+<nav class="top" id="nav">
+  <a class="logo" href="#hero">SAINT · REGRESSION</a>
+  <ul>
+    <li><a href="#story">이야기</a></li>
+    <li><a href="#continent">대륙</a></li>
+    <li><a href="#characters">인물 도감</a></li>
+  </ul>
+</nav>
+
+<style>
+#hero{position:relative;z-index:1;padding-top:64px}
+#hero .fr{position:relative;max-width:1600px;margin:0 auto}
+#hero .fr img{display:block;width:100%;height:auto;aspect-ratio:1216/832}
+#hero .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(#060a1500 45%,#060a15e6 88%,var(--bg))}
+#hero .in{position:absolute;left:0;right:0;bottom:4%;z-index:1;text-align:center;padding:0 16px}
+#hero .sub{font:500 12px var(--cin);letter-spacing:.36em;color:var(--gold)}
+#hero h1{margin:14px 0 8px;font:700 clamp(34px,6.4vw,84px)/1.1 var(--serif);letter-spacing:.04em;background:linear-gradient(#fff8e6,#e9cf8f 55%,#b98d43);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance;filter:drop-shadow(0 2px 12px #000c)}
+#hero .en{font:500 clamp(12px,1.5vw,16px) var(--cin);letter-spacing:.42em;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:14px}
+#hero .en::before,#hero .en::after{content:"";width:48px;height:1px;background:var(--gold)}
+#hero p{color:#e3e6ef;margin:18px auto 24px;font:400 16px/1.9 var(--serif);max-width:560px;text-shadow:0 1px 8px #000}
+@media(max-width:820px){#hero .fr::after{background:linear-gradient(#060a1500 70%,var(--bg))}#hero .in{position:static;padding:24px 16px 8px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;border:1px solid var(--line2);background:#0c132899;color:var(--gold2);font:500 15px var(--serif);letter-spacing:.2em;text-decoration:none;transition:.3s}
+.btn:hover{background:var(--gold);color:#120d04}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+</style>
+<header id="hero">
+  <div class="fr"><img src="img/c35_base.png" alt="성당 안의 성녀 셀린" width="1216" height="832">
+  <div class="in">
+    <div class="sub">A SAINT WHO FORGETS</div>
+    <h1>성녀님을 위해 회귀한다</h1>
+    <div class="en">FOR THE SAINT</div>
+    <p>마왕을 쓰러뜨린 성녀는 몸이 서서히 마석으로 변해 간다.<br>그녀를 살리기 위해, 당신은 시간을 거슬러 돌아왔다.</p>
+    <div class="btns"><a class="btn" href="#story">이야기 보기</a><a class="btn" href="#characters">인물 도감</a></div>
+  </div></div>
+</header>
+
+<style>
+#story .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:.35s}
+.card:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 18px 40px #0006}
+.card .k{font:500 12px var(--cin);letter-spacing:.24em;color:var(--gold)}
+.card h3{font:700 20px/1.4 var(--serif);margin:10px 0 10px;color:var(--gold2)}
+.card p{margin:0;color:#c9cede;font-size:15px}
+.card.cr{border-color:#a07fe655}.card.cr .k{color:var(--crystal)}
+</style>
+<section class="band" id="story">
+  <div class="wrap">
+    <div class="head"><div class="eye">THE STORY</div><h2>이야기</h2><p>마왕과의 싸움이 끝난 뒤, 성녀에게 남은 것은 마석병이었다.</p><div class="orn">✦</div></div>
+    <div class="grid">
+      <div class="card"><div class="k">THE SAINT</div><h3>성녀 셀린</h3><p>신성국가가 선택한 성녀. 누구에게나 다정한 그녀는 마왕과의 싸움에서 살아남았지만, 그 대가로 마석병을 얻었다.</p></div>
+      <div class="card cr"><div class="k">MANASTONE DISEASE</div><h3>마석병</h3><p>몸이 조금씩 보랏빛 마석으로 굳어 가는 병. 기억도 함께 흐려지고, 끝내 완전히 마석이 되면 목숨을 잃는다.</p></div>
+      <div class="card"><div class="k">REGRESSION</div><h3>회귀</h3><p>성녀를 잃은 당신은 피의 여신 앞에 선다. 무엇을 대가로 내놓을지 고르는 그 순간부터, 두 번째 여정이 시작된다.</p></div>
+      <div class="card"><div class="k">THE JOURNEY</div><h3>여덟 나라를 건너</h3><p>기사왕국에서 마족의 땅까지. 성녀를 살릴 방법을 찾아 대륙의 여덟 나라를 함께 여행한다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#continent .map{position:relative;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px #0008}
+#continent .map img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.pin::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--pc,var(--gold2));box-shadow:0 0 0 4px #ffffff33,0 0 18px var(--pc,var(--gold));transition:.25s}
+.pin::after{content:attr(data-n);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px var(--serif);color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;margin-top:-6px}
+.pin:hover::before,.pin.on::before{transform:scale(1.35);background:#fff}
+.pin:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.nations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.nat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.25s}
+.nat:hover,.nat.on{border-color:var(--line2);background:var(--panel2)}
+.nat b{font:700 17px var(--serif);color:var(--gold2)}
+.nat span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.nat em{font-style:normal;font-size:12px;color:var(--dim)}
+.hint{color:var(--dim);font-size:13px;text-align:center;margin-top:14px}
+@media(max-width:600px){.pin::after{display:none}.pin{width:34px;height:34px}}
+</style>
+<section class="band" id="continent">
+  <div class="wrap">
+    <div class="head"><div class="eye">THE CONTINENT</div><h2>대륙 지도</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라 인물만 모아 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="map"><img src="img/map.png" alt="여덟 나라가 있는 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
+    <div class="nations" id="nations"></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
+.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px var(--serif);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--line2);color:var(--gold2)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#120d04;font-weight:700}
+.chip:focus-visible,.nat:focus-visible,.pc:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.pc{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:.3s}
+.pc:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 18px 40px #0008}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain;background:#03050b;transition:.5s}
+.pc:hover img{filter:brightness(1.08)}
+.pc::after{content:none}
+.pc .tag{position:absolute;top:10px;right:10px;z-index:1;font:600 11px var(--sans);background:#b23b47;color:#fff;border-radius:6px;padding:3px 8px}
+.pc .tag.emo{background:var(--gold);color:#120d04}
+.pc .tx{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.pc small{font-size:12px;color:var(--gold2)}
+.pc h3{margin:2px 0 6px;font:700 21px/1.25 var(--serif)}
+.pc .pills{display:flex;flex-wrap:wrap;gap:4px}
+.pc .pills span{font-size:11px;border:1px solid #ffffff33;border-radius:999px;padding:1px 8px;color:#d9ddea;background:#0006}
+.count{text-align:center;color:var(--dim);font-size:13px;margin:-18px 0 22px}
+</style>
+<section class="band" id="characters">
+  <div class="wrap">
+    <div class="head"><div class="eye">CHARACTERS</div><h2>인물 도감</h2><p>카드를 누르면 상세 설정을 볼 수 있습니다. 성녀 셀린은 감정별 일러스트를 넘겨 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="filters" id="filters"></div>
+    <p class="count" id="count"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+dialog{width:min(1180px,94vw);max-height:92svh;padding:0;border:1px solid var(--line2);border-radius:18px;background:var(--bg);color:var(--ivory);overflow:hidden}
+dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
+.mod{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);max-height:92svh}
+.mod .pic{background:#03050b;display:flex;flex-direction:column;overflow:auto}
+.mod .pic img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain}
+.emos{display:flex;flex-wrap:wrap;gap:6px;padding:16px}
+.emos .chip{min-height:36px;padding:0 14px;font-size:13px}
+.mod .info{background:linear-gradient(var(--bg2),#0a1022);padding:30px 28px;overflow:auto;position:relative}
+.mod .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
+.mod .info small{color:var(--gold2);font-size:13px}
+.mod .info h3{font:700 32px/1.25 var(--serif);margin:6px 0 12px}
+.mod .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.mod .badges span{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;color:var(--ivory)}
+.mod dl{margin:0}
+.mod dt{font:600 13px var(--serif);color:var(--gold);letter-spacing:.08em;margin-top:16px}
+.mod dd{margin:4px 0 0;color:#dfe3ee;font-size:15px}
+.mod .nx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.mod .nx button{min-height:46px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:500 14px var(--serif);cursor:pointer}
+.mod .nx button:hover{color:var(--gold2);background:#d8b56a14}
+@media(max-width:820px){.mod{grid-template-columns:1fr;overflow:auto}.mod .pic,.mod .info{overflow:visible}}
+</style>
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="mod">
+    <div class="pic"><img id="dImg" alt=""><div class="emos" id="dEmos"></div></div>
+    <div class="info">
+      <button class="x" id="dClose" aria-label="닫기">✕</button>
+      <small id="dNation"></small>
+      <h3 id="dName"></h3>
+      <div class="badges" id="dBadges"></div>
+      <dl id="dList"></dl>
+      <div class="nx"><button id="dPrev">← 이전 인물</button><button id="dNext">다음 인물 →</button></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:40px 16px 48px;text-align:center;color:var(--dim);font-size:13px}
+footer b{display:block;font:500 15px var(--cin);letter-spacing:.2em;color:var(--gold2);margin-bottom:8px}
+</style>
+<footer><b>SAINT · REGRESSION</b>「성녀님을 위해 회귀한다」 설정집 · © 2026</footer>
+
+<script>
+{
+const NATIONS=[
+ {id:'holy',n:'신성국가',d:'성녀를 모시는 나라. 대성당과 성기사단, 성녀가 자란 고아원이 있다.',x:13,y:22},
+ {id:'knight',n:'기사왕국',d:'왕궁과 왕실 기사단의 나라. 여관과 무기 상점이 모인 거리가 있다.',x:29,y:41},
+ {id:'magic',n:'마법왕국',d:'하늘에 닿는 마탑과 마법학교, 마법 도서관이 있는 나라.',x:46,y:10},
+ {id:'elf',n:'엘프나라',d:'거대한 세계수 아래의 왕궁과 깊은 숲. 엘프와 수인이 함께 산다.',x:73,y:12},
+ {id:'dwarf',n:'드워프국가',d:'산을 깎아 만든 알현실과 대장간, 룬 공방의 나라.',x:46,y:33},
+ {id:'dragon',n:'용족',d:'뿔과 꼬리를 지닌 용인족. 불·풀·번개·얼음의 용이 각자의 땅에 산다.'},
+ {id:'sea',n:'해양족',d:'바다 밑 궁전과 신전, 산호 정원에 사는 인어들의 나라.',x:72,y:44},
+ {id:'demon',n:'마족',d:'붉은 빛이 감도는 마왕성. 마왕과 그 휘하의 마족들이 있다.',x:78,y:82}];
+const N=Object.fromEntries(NATIONS.map(x=>[x.id,x]));
+// [id, 나라, 이름, 성별, 직업, 성격, 주 무대, 외형]
+const C=[
+['c35','holy','셀린','여','성녀','다정','성당','긴 흰 머리, 금빛 눈, 흰 성녀 예복'],
+['c01','holy','가렌','남 · 중년','성기사단장','츤데레','성당',''],
+['c02','holy','그레고르','남 · 노인','대주교','오만','성당',''],
+['c40','holy','아델','여','대성당 사서','4차원','성당 도서관',''],
+['c58','holy','피아','여 · 아이','고아원의 고아 소녀','활발','고아원 앞 초원',''],
+['c12','holy','레온','남','성녀 호위기사','쿨','성당','긴 은발 낮은 포니테일, 하늘색 눈, 흰 군복과 흰 망토'],
+['c19','holy','릴리','여','견습 수녀','소심','고아원 앞 초원',''],
+['c60','holy','하나','여','견습 성기사','장난','성당',''],
+['c08','holy','노엘','여','약초상','츤데레','고아원 앞 초원',''],
+['c20','holy','마르타','여','고아원 원장 수녀','다정','고아원 앞 초원',''],
+['c46','knight','엘레나','여','기사왕국 공주','오만','왕궁',''],
+['c42','knight','아서','남 · 50대','국왕','쿨','왕궁',''],
+['c32','knight','브리짓','여','왕실 기사단장','츤데레','왕궁',''],
+['c33','knight','세라','여','공주 근위기사','다정','왕궁','브리짓의 부하'],
+['c16','knight','리디아','여','견습 기사','활발','왕궁',''],
+['c06','knight','노라','여','무기 상점 주인','장난','무기 상점',''],
+['c23','knight','마야','여','왕실 시녀','소심','왕궁',''],
+['c14','knight','루나','여','기사단 치료사','4차원','왕궁',''],
+['c53','knight','테사','여','여관 주인','다정','여관 카운터',''],
+['c50','knight','카야','여','단검 쓰는 도적 모험가','활발','여관 식당',''],
+['c43','magic','아스텔','여','궁정 점성술사','4차원','마탑',''],
+['c51','magic','카엘','남','금서 관리인','쿨','마법 도서관',''],
+['c34','magic','셀레나','여','마탑주','오만','마탑','금색과 보라색 오드아이'],
+['c49','magic','이브','여','마탑 수석 연구원','소심','마탑',''],
+['c13','magic','로제','여','마법학교 교수','다정','마법학교 교실',''],
+['c28','magic','미아','여','마법학교 학생','활발','마법학교 교실',''],
+['c15','magic','루미','여','빗자루 배달부','장난','마법도시 거리',''],
+['c38','magic','시엘','여','마도구 상점 주인','츤데레','마도구 상점',''],
+['c05','magic','나디아','여','소환술사','쿨','마탑',''],
+['c57','magic','페이','여','마법 도서관 사서','다정','마법 도서관',''],
+['c45','elf','엘라디엘','여 · 엘프','엘프 여왕','다정','세계수 왕궁','연두빛 머리'],
+['c39','elf','실반','남 · 엘프','세계수 수호 기사','쿨','세계수 왕궁',''],
+['c18','elf','리아나','여 · 하이엘프','대사제','오만','세계수 왕궁',''],
+['c41','elf','아리엘','여 · 엘프','정령술사','4차원','깊은 숲',''],
+['c59','elf','피오나','여 · 엘프','숲 경비대 궁수','츤데레','깊은 숲',''],
+['c29','elf','베라','여 · 사자 수인','투기장 검투사','활발','숲속 공터',''],
+['c52','elf','코코','여 · 토끼 수인','약초 정원사','소심','엘프 마을','길게 선 토끼 귀'],
+['c27','elf','미미','여 · 너구리 수인','떠돌이 행상인','장난','엘프 마을',''],
+['c55','elf','티아','여 · 늑대 수인','척후병','쿨','깊은 숲',''],
+['c36','elf','소라','여 · 여우 수인','숲속 찻집 주인','다정','엘프 마을',''],
+['c31','dwarf','보린','남','드워프 왕','위엄','왕궁 알현실','흰머리 섞인 갈색 올백, 금고리로 땋은 긴 수염, 작은 금관, 모피 망토'],
+['c04','dwarf','그롬','남','대장장이 장인','쿨','대장간','구릿빛 투블럭, 비즈를 단 땋은 수염, 가죽 앞치마'],
+['c44','dwarf','에다','여','룬 각인사','4차원','룬 공방','청록 단발과 옆 땋은 머리, 머리 위에 걸친 안경'],
+['c61','dwarf','헬가','여','술집 주인','활발','술집','갈색 두 갈래 땋은 머리, 주황 머릿수건, 맥주잔'],
+['c54','dwarf','토리','여','견습 대장장이','소심','대장간','애쉬블론드 단발, 볼에 묻은 그을음, 큰 가죽 장갑'],
+['c48','dragon','이그니','여 · 불용','','오만','화산 동굴','진홍 머리 양쪽 올림머리, 검은 뿔, 검붉은 장포'],
+['c47','dragon','엘리아','여 · 풀용','','다정','이끼 고목 숲','연두 머리 비녀 반묶음, 흰 가지 뿔, 초록 비늘 꼬리'],
+['c10','dragon','라이','남 · 번개용','','장난','먹구름 산봉우리','끝이 파란 금발 상투, 금색 번개 뿔, 남색 무복'],
+['c37','dragon','시린','여 · 얼음용','','쿨','빙하 동굴','은발 히메컷, 투명한 얼음 결정 뿔, 흰색·하늘색 겹옷'],
+['c21','sea','마리나','여 · 인어','인어 여왕','다정','해저 궁전','검정에서 청록으로 물드는 긴 머리, 산호 왕관, 진주 줄'],
+['c56','sea','펄','여 · 인어','해신의 무녀','4차원','물속 신전','라벤더 단발과 긴 옆머리, 조개 머리장식, 베일'],
+['c26','sea','미루','여 · 인어','산호 정원사','소심','산호 정원','산호빛 분홍 단발, 분홍 조개 상의'],
+['c22','sea','마린','여 · 인어','바다 수비대 기사','츤데레','해저 요새','남색 낮은 묶음머리, 은빛 비늘 갑옷, 삼지창'],
+['c30','demon','벨제','남','마왕','오만','마왕성 알현실','붉은 안쪽 머리가 섞인 검은 장발, 큰 숫양뿔, 검붉은 롱코트와 망토'],
+['c03','demon','그레이','여','마왕군 사천왕','쿨','마왕성 알현실','회색 단발, 뒤로 뻗은 검은 뿔, 회색 군복 코트'],
+['c17','demon','리리스','여','마왕 비서','다정','마왕성 알현실','자두색 올림머리, 작은 뿔, 흰 깃 드레스, 장부'],
+['c24','demon','멜리','여 · 서큐버스','정보원','장난','마계 뒷골목','긴 민트 머리, 박쥐 날개와 꼬리'],
+['c25','demon','모르가나','여','흑마법 교관','츤데레','마왕성 훈련장','한쪽 눈을 가린 남색 장발, 솟은 뿔, 지시봉'],
+['c09','demon','노엘라','여','마계 기사단장','쿨','마왕성 복도','흰 단발, 빛나는 파란 눈, 검은 판금 갑옷'],
+['c11','demon','라일라','여','마계 공주','소심','마왕성 정원','은라일락 웨이브 머리, 작은 티아라, 고딕 드레스'],
+['c07','demon','노아','여','마석 연구자','음침','마왕성 연구실','보라 끝이 물든 긴 흰 머리, 동그란 안경, 보라 수정 조각']];
+const EMO=[['base','기본'],['smile','미소'],['fluster','당황'],['sad','슬픔'],['angry','화남'],['question','의문'],['shy','부끄'],['battle','전투'],['hurt','상처'],['fear','두려움'],['scorn','경멸'],['kiss','키스'],['love','애정'],['surprise','놀람']];
+const HAS_EMO={c35:true};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+let filter='all',shown=[],cur=0;
+
+const DRAGON_PINS=[
+ {n:'불용의 땅',x:88,y:15,c:'#ff7a45'},
+ {n:'풀용의 숲',x:9,y:62,c:'#7fd67a'},
+ {n:'번개용의 봉우리',x:52,y:62,c:'#ffe066'},
+ {n:'얼음용의 설산',x:21,y:84,c:'#9fdcff'}];
+const PINS=NATIONS.filter(n=>n.id!=='dragon').map(n=>({id:n.id,n:n.n,x:n.x,y:n.y})).concat(DRAGON_PINS.map(p=>({id:'dragon',n:p.n,x:p.x,y:p.y,c:p.c})));
+$('pins').innerHTML=PINS.map(n=>`<button class="pin" style="left:${n.x}%;top:${n.y}%${n.c?';--pc:'+n.c:''}" data-id="${n.id}" data-n="${esc(n.n)}" aria-label="${esc(n.n)}"></button>`).join('');
+$('nations').innerHTML=NATIONS.map(n=>`<button class="nat" data-id="${n.id}"><b>${esc(n.n)}</b><span>${esc(n.d)}</span><em>인물 ${C.filter(c=>c[1]===n.id).length}명</em></button>`).join('');
+$('filters').innerHTML=[['all','전체']].concat(NATIONS.map(n=>[n.id,n.n])).map(([id,t])=>`<button class="chip" data-f="${id}">${esc(t)}</button>`).join('');
+
+function render(){
+  shown=C.filter(c=>filter==='all'||c[1]===filter);
+  document.querySelectorAll('.chip[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
+  document.querySelectorAll('.nat,.pin').forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
+  $('count').textContent=`${filter==='all'?'전체':N[filter].n} · ${shown.length}명`;
+  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy">${HAS_EMO[c[0]]?'<span class="tag emo">감정 14</span>':`<span class="tag">${esc(N[c[1]].n)}</span>`}<div class="tx"><small>${esc(N[c[1]].n)}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
+}
+function setFilter(f){filter=f;render()}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){setFilter(f.dataset.f);return}
+  const n=e.target.closest('.nat,.pin');if(n){setFilter(n.dataset.id);document.getElementById('characters').scrollIntoView();return}
+  const p=e.target.closest('.pc');if(p){open(+p.dataset.i)}
+});
+
+const dlg=$('dlg');
+function showEmo(c,key){
+  $('dImg').src=`img/${c[0]}_${key}.png`;$('dImg').alt=`${c[2]} ${EMO.find(x=>x[0]===key)[1]}`;
+  $('dEmos').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.e===key));
+}
+function open(i){
+  cur=(i+shown.length)%shown.length;const c=shown[cur];
+  $('dNation').textContent=N[c[1]].n+(c[4]?' · '+c[4]:'');
+  $('dName').textContent=c[2];
+  $('dBadges').innerHTML=[c[5],c[3]].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
+  const rows=[['소속',N[c[1]].n],['직업',c[4]],['성격',c[5]],['주 무대',c[6]],['외형',c[7]]].filter(r=>r[1]);
+  $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('dEmos').innerHTML=HAS_EMO[c[0]]?EMO.map(([k,t])=>`<button class="chip" data-e="${k}">${t}</button>`).join(''):'<button class="chip on" data-e="base">기본</button>';
+  showEmo(c,'base');
+  if(!dlg.open)dlg.showModal();
+}
+$('dEmos').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)showEmo(shown[cur],b.dataset.e)});
+$('dClose').onclick=()=>dlg.close();
+$('dPrev').onclick=()=>open(cur-1);$('dNext').onclick=()=>open(cur+1);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+
+const nav=$('nav');
+const onScroll=()=>nav.classList.toggle('on',true);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const secs=['story','continent','characters'].map(id=>document.getElementById(id));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nav.querySelectorAll('ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+render();
+}
+</script>
+</body>
+</html>
