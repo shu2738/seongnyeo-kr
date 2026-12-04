@@ -271,7 +271,9 @@ const C=[
 ['c11','demon','라일라','여','마계 공주','소심','마왕성 정원','은라일락 웨이브 머리, 작은 티아라, 고딕 드레스'],
 ['c07','demon','노아','여','마석 연구자','음침','마왕성 연구실','보라 끝이 물든 긴 흰 머리, 동그란 안경, 보라 수정 조각']];
 const EMO=[['base','기본'],['smile','미소'],['fluster','당황'],['sad','슬픔'],['angry','화남'],['question','의문'],['shy','부끄'],['battle','전투'],['hurt','상처'],['fear','두려움'],['scorn','경멸'],['kiss','키스'],['love','애정'],['surprise','놀람']];
-const HAS_EMO={c35:true};
+const EMO12=['base','smile','surprise','sad','angry','question','shy','battle','hurt','fear','scorn','kiss','love'];
+const emoList=id=>id==='c35'?EMO.map(x=>x[0]):id==='c58'?EMO12.filter(k=>k!=='kiss'&&k!=='love'):EMO12;
+const imgSrc=(id,k)=>`img/${id}_${k}.${k==='base'||id==='c35'?'png':'webp'}`;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 let filter='all',shown=[],cur=0;
@@ -291,7 +293,7 @@ function render(){
   document.querySelectorAll('.chip[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
   document.querySelectorAll('.nat,.pin').forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
   $('count').textContent=`${filter==='all'?'전체':N[filter].n} · ${shown.length}명`;
-  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy">${HAS_EMO[c[0]]?'<span class="tag emo">감정 14</span>':`<span class="tag">${esc(N[c[1]].n)}</span>`}<div class="tx"><small>${esc(N[c[1]].n)}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
+  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="tag emo">감정 ${emoList(c[0]).length}</span><div class="tx"><small>${esc(N[c[1]].n)}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
 }
 function setFilter(f){filter=f;render()}
 document.addEventListener('click',e=>{
@@ -302,7 +304,7 @@ document.addEventListener('click',e=>{
 
 const dlg=$('dlg');
 function showEmo(c,key){
-  $('dImg').src=`img/${c[0]}_${key}.png`;$('dImg').alt=`${c[2]} ${EMO.find(x=>x[0]===key)[1]}`;
+  $('dImg').src=imgSrc(c[0],key);$('dImg').alt=`${c[2]} ${EMO.find(x=>x[0]===key)[1]}`;
   $('dEmos').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.e===key));
 }
 function open(i){
@@ -312,7 +314,7 @@ function open(i){
   $('dBadges').innerHTML=[c[5],c[3]].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
   const rows=[['소속',N[c[1]].n],['직업',c[4]],['성격',c[5]],['주 무대',c[6]],['외형',c[7]]].filter(r=>r[1]);
   $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
-  $('dEmos').innerHTML=HAS_EMO[c[0]]?EMO.map(([k,t])=>`<button class="chip" data-e="${k}">${t}</button>`).join(''):'<button class="chip on" data-e="base">기본</button>';
+  $('dEmos').innerHTML=emoList(c[0]).map(k=>`<button class="chip" data-e="${k}">${EMO.find(x=>x[0]===k)[1]}</button>`).join('');
   showEmo(c,'base');
   if(!dlg.open)dlg.showModal();
 }
