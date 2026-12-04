@@ -90,10 +90,10 @@ nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
   <div class="wrap">
     <div class="head"><div class="eye">THE STORY</div><h2>이야기</h2><p>마왕과의 싸움이 끝난 뒤, 성녀에게 남은 것은 마석병이었다.</p><div class="orn">✦</div></div>
     <div class="grid">
-      <div class="card"><div class="k">THE SAINT</div><h3>성녀 셀린</h3><p>신성국가가 선택한 성녀. 누구에게나 다정한 그녀는 마왕과의 싸움에서 살아남았지만, 그 대가로 마석병을 얻었다.</p></div>
+      <div class="card"><div class="k">THE SAINT</div><h3>성녀 셀린</h3><p>신성국 루미에르가 선택한 성녀. 누구에게나 다정한 그녀는 마왕과의 싸움에서 살아남았지만, 그 대가로 마석병을 얻었다.</p></div>
       <div class="card cr"><div class="k">MANASTONE DISEASE</div><h3>마석병</h3><p>몸이 조금씩 보랏빛 마석으로 굳어 가는 병. 기억도 함께 흐려지고, 끝내 완전히 마석이 되면 목숨을 잃는다.</p></div>
       <div class="card"><div class="k">REGRESSION</div><h3>회귀</h3><p>성녀를 잃은 당신은 피의 여신 앞에 선다. 무엇을 대가로 내놓을지 고르는 그 순간부터, 두 번째 여정이 시작된다.</p></div>
-      <div class="card"><div class="k">THE JOURNEY</div><h3>여덟 나라를 건너</h3><p>기사왕국에서 마족의 땅까지. 성녀를 살릴 방법을 찾아 대륙의 여덟 나라를 함께 여행한다.</p></div>
+      <div class="card"><div class="k">THE JOURNEY</div><h3>여덟 나라를 건너</h3><p>발하임 기사왕국에서 마왕령 노크티스까지. 성녀를 살릴 방법을 찾아 엘디아 대륙의 여덟 나라를 함께 여행한다.</p></div>
     </div>
   </div>
 </section>
@@ -117,8 +117,8 @@ nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
 </style>
 <section class="band" id="continent">
   <div class="wrap">
-    <div class="head"><div class="eye">THE CONTINENT</div><h2>대륙 지도</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라 인물만 모아 볼 수 있습니다.</p><div class="orn">✦</div></div>
-    <div class="map"><img src="img/map.png" alt="여덟 나라가 있는 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
+    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라 인물만 모아 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="map"><img src="img/map.png" alt="여덟 나라가 있는 엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
     <div class="nations" id="nations"></div>
   </div>
 </section>
@@ -198,14 +198,14 @@ footer b{display:block;font:500 15px var(--cin);letter-spacing:.2em;color:var(--
 <script>
 {
 const NATIONS=[
- {id:'holy',n:'신성국가',d:'성녀를 모시는 나라. 대성당과 성기사단, 성녀가 자란 고아원이 있다.',x:13,y:22},
- {id:'knight',n:'기사왕국',d:'왕궁과 왕실 기사단의 나라. 여관과 무기 상점이 모인 거리가 있다.',x:29,y:41},
- {id:'magic',n:'마법왕국',d:'하늘에 닿는 마탑과 마법학교, 마법 도서관이 있는 나라.',x:46,y:10},
- {id:'elf',n:'엘프나라',d:'거대한 세계수 아래의 왕궁과 깊은 숲. 엘프와 수인이 함께 산다.',x:73,y:12},
- {id:'dwarf',n:'드워프국가',d:'산을 깎아 만든 알현실과 대장간, 룬 공방의 나라.',x:46,y:33},
- {id:'dragon',n:'용족',d:'뿔과 꼬리를 지닌 용인족. 불·풀·번개·얼음의 용이 각자의 땅에 산다.'},
- {id:'sea',n:'해양족',d:'바다 밑 궁전과 신전, 산호 정원에 사는 인어들의 나라.',x:72,y:44},
- {id:'demon',n:'마족',d:'붉은 빛이 감도는 마왕성. 마왕과 그 휘하의 마족들이 있다.',x:78,y:82}];
+ {id:'holy',n:'신성국 루미에르',d:'성녀를 모시는 신성국. 대성당과 성기사단, 성녀가 자란 고아원이 있다.',x:13,y:22},
+ {id:'knight',n:'발하임 기사왕국',d:'왕궁과 왕실 기사단의 나라. 여관과 무기 상점이 모인 거리가 있다.',x:29,y:41},
+ {id:'magic',n:'아르카나 마법왕국',d:'하늘에 닿는 마탑과 마법학교, 마법 도서관이 있는 나라.',x:46,y:10},
+ {id:'elf',n:'엘프왕국 이스릴',d:'거대한 세계수 아래의 왕궁과 깊은 숲. 엘프와 수인이 함께 산다.',x:73,y:12},
+ {id:'dwarf',n:'그란토르 산악왕국',d:'산을 깎아 만든 알현실과 대장간, 룬 공방의 나라.',x:46,y:33},
+ {id:'dragon',n:'용의 땅 드라칸',d:'뿔과 꼬리를 지닌 용인족. 불·풀·번개·얼음의 용이 각자의 땅에 산다.'},
+ {id:'sea',n:'해저왕국 마레아',d:'바다 밑 궁전과 신전, 산호 정원에 사는 인어들의 나라.',x:72,y:44},
+ {id:'demon',n:'마왕령 노크티스',d:'붉은 빛이 감도는 마왕성. 마왕과 그 휘하의 마족들이 있다.',x:78,y:82}];
 const N=Object.fromEntries(NATIONS.map(x=>[x.id,x]));
 // [id, 나라, 이름, 성별, 직업, 성격, 주 무대, 외형]
 const C=[
@@ -293,7 +293,7 @@ function render(){
   document.querySelectorAll('.chip[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
   document.querySelectorAll('.nat,.pin').forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
   $('count').textContent=`${filter==='all'?'전체':N[filter].n} · ${shown.length}명`;
-  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="tag emo">감정 ${emoList(c[0]).length}</span><div class="tx"><small>${esc(N[c[1]].n)}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
+  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="tag">${esc(N[c[1]].n)}</span><div class="tx"><small>${esc(N[c[1]].n)}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
 }
 function setFilter(f){filter=f;render()}
 document.addEventListener('click',e=>{
