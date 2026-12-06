@@ -272,7 +272,8 @@ const C=[
 ['c07','demon','노아','여','마석 연구자','음침','마왕성 연구실','보라 끝이 물든 긴 흰 머리, 동그란 안경, 보라 수정 조각']];
 const EMO=[['base','기본'],['smile','미소'],['fluster','당황'],['sad','슬픔'],['angry','화남'],['question','의문'],['shy','부끄'],['battle','전투'],['hurt','상처'],['fear','두려움'],['scorn','경멸'],['kiss','키스'],['love','애정'],['surprise','놀람']];
 const EMO12=['base','smile','surprise','sad','angry','question','shy','battle','hurt','fear','scorn','kiss','love'];
-const emoList=id=>id==='c35'?EMO.map(x=>x[0]):id==='c58'?EMO12.filter(k=>k!=='kiss'&&k!=='love'):EMO12;
+const MALE=['c01','c02','c12','c42','c51','c39','c31','c04','c10','c30'];
+const emoList=id=>id==='c35'?EMO.map(x=>x[0]):id==='c58'?EMO12.filter(k=>k!=='kiss'&&k!=='love'):MALE.includes(id)?EMO12.filter(k=>!['shy','kiss','love'].includes(k)):EMO12;
 const imgSrc=(id,k)=>`img/${id}_${k}.${k==='base'||id==='c35'?'png':'webp'}`;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
