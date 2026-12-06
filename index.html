@@ -47,6 +47,7 @@ nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
     <li><a href="#story">이야기</a></li>
     <li><a href="#continent">대륙</a></li>
     <li><a href="#characters">인물 도감</a></li>
+    <li><a href="#monsters">몬스터</a></li>
   </ul>
 </nav>
 
@@ -117,8 +118,9 @@ nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
 </style>
 <section class="band" id="continent">
   <div class="wrap">
-    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라 인물만 모아 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라의 풍경과 주요 장소를 볼 수 있습니다.</p><div class="orn">✦</div></div>
     <div class="map"><img src="img/map.png" alt="여덟 나라가 있는 엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
+    <div class="maptools"><button class="chip" id="openWorld">대륙 전경 · 여행길 보기</button></div>
     <div class="nations" id="nations"></div>
   </div>
 </section>
@@ -177,6 +179,59 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 .mod .nx button:hover{color:var(--gold2);background:#d8b56a14}
 @media(max-width:820px){.mod{grid-template-columns:1fr;overflow:auto}.mod .pic,.mod .info{overflow:visible}}
 </style>
+
+<style>
+.maptools{display:flex;justify-content:center;margin-top:18px}
+.pmod{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-height:92svh}
+.pmod .pic{background:#03050b;overflow:auto}
+.pmod .pic>img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:12px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;position:relative}
+.thumbs button.on{border-color:var(--gold2)}
+.thumbs img{display:block;width:100%;aspect-ratio:1216/832;object-fit:cover}
+.thumbs span{position:absolute;left:0;right:0;bottom:0;font:500 11px var(--serif);color:#fff;background:#000a;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmod .info{background:linear-gradient(var(--bg2),#0a1022);padding:30px 28px;overflow:auto;position:relative}
+.pmod .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
+.pmod .info h3{font:700 28px/1.25 var(--serif);margin:6px 0 12px}
+.pmod .info p{color:#dfe3ee;font-size:15px}
+.pmod .info small{color:var(--gold2);font-size:13px}
+.pmod .go{margin-top:22px;min-height:46px;width:100%;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--gold2);font:600 14px var(--serif);cursor:pointer}
+.pmod .go:hover{background:#d8b56a14}
+@media(max-width:820px){.pmod{grid-template-columns:1fr;overflow:auto}.pmod .pic,.pmod .info{overflow:visible}.thumbs{grid-template-columns:repeat(3,1fr)}}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.mc{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:.3s}
+.mc:hover{transform:translateY(-6px);border-color:var(--line2)}
+.mc img{display:block;width:100%;aspect-ratio:1216/832;object-fit:cover}
+.mc .tx{padding:10px 14px 12px;border-top:1px solid var(--line)}
+.mc h3{margin:0;font:700 19px var(--serif)}
+.mc small{font-size:12px;color:var(--gold2)}
+.mc .grade,.pc .grade{position:absolute;top:10px;left:10px;z-index:1;min-width:26px;height:26px;display:grid;place-items:center;font:800 14px/1 var(--serif);border-radius:6px;border:1px solid #fff6;color:#fff;box-shadow:0 2px 8px #0008}
+.mc .grade.gS{background:linear-gradient(135deg,#f6d36b,#b8860b);color:#2a1a00}.mc .grade.gA{background:#b23b6a}.mc .grade.gB{background:#3b6fb2}.mc .grade.gC{background:#3f8a5a}.mc .grade.gD{background:#666b78}
+.lb{width:min(1216px,96vw);background:#000;border:1px solid var(--line2)}
+.lb img{display:block;width:100%;height:auto}
+.lb .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
+@media(max-width:600px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc h3{font-size:15px}.mc small{font-size:10px}.mc .tx{padding:7px 9px 9px}.mc .grade{top:6px;left:6px;min-width:22px;height:22px;font-size:12px}.mc:hover{transform:none}}
+</style>
+<section class="band" id="monsters">
+  <div class="wrap">
+    <div class="head"><div class="eye">MONSTERS</div><h2>몬스터 도감</h2><p>엘디아 대륙에 사는 마물들입니다. 카드를 누르면 크게 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="filters" id="mfilters"></div>
+    <div class="mcards" id="mcards"></div>
+  </div>
+</section>
+<dialog id="pdlg" aria-labelledby="pName">
+  <div class="pmod">
+    <div class="pic"><img id="pImg" alt=""><div class="thumbs" id="pThumbs"></div></div>
+    <div class="info">
+      <button class="x" id="pClose" aria-label="닫기">✕</button>
+      <small id="pSub"></small>
+      <h3 id="pName"></h3>
+      <p id="pDesc"></p>
+      <button class="go" id="pGo">이 나라 인물 보기 →</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="mdlg" class="lb" aria-label="몬스터 크게 보기"><button class="x" id="mClose" aria-label="닫기">✕</button><img id="mImg" alt=""></dialog>
 <dialog id="dlg" aria-labelledby="dName">
   <div class="mod">
     <div class="pic"><img id="dImg" alt=""><div class="emos" id="dEmos"></div></div>
@@ -305,7 +360,7 @@ function render(){
 function setFilter(f){filter=f;render()}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){setFilter(f.dataset.f);return}
-  const n=e.target.closest('.nat,.pin');if(n){setFilter(n.dataset.id);document.getElementById('characters').scrollIntoView();return}
+  const n=e.target.closest('.nat,.pin');if(n){openNation(n.dataset.id,n.dataset.id==='dragon'?DRAGON_FIRST[n.dataset.n]:null);return}
   const p=e.target.closest('.pc');if(p){open(+p.dataset.i)}
 });
 
@@ -334,9 +389,39 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==
 const nav=$('nav');
 const onScroll=()=>nav.classList.toggle('on',true);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const secs=['story','continent','characters'].map(id=>document.getElementById(id));
+const secs=['story','continent','characters','monsters'].map(id=>document.getElementById(id));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nav.querySelectorAll('ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>io.observe(s));
+
+const PLACES=[["P01", "world", "엘디아 대륙 전경"], ["P02", "holy", "신성국 루미에르 전경"], ["P03", "holy", "대성당 외관"], ["P04", "holy", "대성당 예배당"], ["P05", "holy", "성당 도서관"], ["P06", "holy", "고아원"], ["P07", "holy", "고아원 앞 초원"], ["P08", "holy", "성기사단 훈련장"], ["P09", "holy", "성도 거리"], ["P10", "knight", "발하임 기사왕국 전경"], ["P11", "knight", "왕성 외관"], ["P12", "knight", "왕궁 알현실"], ["P13", "knight", "왕궁 정원"], ["P14", "knight", "기사단 훈련장"], ["P15", "knight", "성하 마을 거리"], ["P16", "knight", "여관"], ["P17", "knight", "무기 상점"], ["P18", "magic", "아르카나 마법왕국 전경"], ["P19", "magic", "마탑"], ["P20", "magic", "마탑 연구실"], ["P21", "magic", "마법학교 교실"], ["P22", "magic", "마법도시 거리"], ["P23", "magic", "마도구 상점"], ["P24", "magic", "마법 도서관"], ["P25", "magic", "금서고"], ["P26", "elf", "엘프왕국 이스릴 전경"], ["P27", "elf", "세계수"], ["P28", "elf", "세계수 왕궁"], ["P29", "elf", "깊은 숲"], ["P30", "elf", "엘프 마을"], ["P31", "elf", "숲속 찻집"], ["P32", "elf", "숲속 투기장"], ["P33", "elf", "정령의 샘"], ["P34", "dwarf", "그란토르 산악왕국 전경"], ["P35", "dwarf", "산악 관문"], ["P36", "dwarf", "드워프 알현실"], ["P37", "dwarf", "대장간"], ["P38", "dwarf", "룬 공방"], ["P39", "dwarf", "드워프 술집"], ["P40", "dwarf", "마석 광산"], ["P41", "dragon", "용의 땅 드라칸 전경"], ["P42", "dragon", "화산 동굴"], ["P43", "dragon", "태고의 숲"], ["P44", "dragon", "번개 고원"], ["P45", "dragon", "빙하 동굴"], ["P46", "sea", "해저왕국 마레아 전경"], ["P47", "sea", "해안 항구"], ["P48", "sea", "해저 궁전"], ["P49", "sea", "해신 신전"], ["P50", "sea", "산호 정원"], ["P51", "sea", "침몰선"], ["P52", "demon", "마왕령 노크티스 전경"], ["P53", "demon", "마왕성 외관"], ["P54", "demon", "마왕성 알현실"], ["P55", "demon", "마계 도시 거리"], ["P56", "demon", "흑마법 훈련장"], ["P57", "demon", "마석 연구실"], ["P58", "world", "대륙 여행길"], ["P59", "world", "국경 관문"], ["P60", "world", "야영지"], ["P61", "world", "불타는 마을"]];
+const MONS=[["M01", "슬라임", "D", "신성국 루미에르 숲길"], ["M02", "고블린", "D", "발하임 기사왕국 숲"], ["M03", "코볼트", "D", "그란토르 광산"], ["M04", "자이언트 배트", "D", "그란토르 동굴"], ["M05", "오크", "C", "발하임 기사왕국 국경"], ["M06", "홉고블린", "C", "발하임 폐허 요새"], ["M07", "다이어울프", "C", "북부 설원 숲"], ["M08", "스켈레톤", "C", "고대 지하 묘지"], ["M09", "트롤", "B", "그란토르 산길"], ["M10", "하피", "B", "드라칸 절벽"], ["M11", "리자드맨", "B", "이스릴 늪지"], ["M12", "미믹", "B", "고대 던전"], ["M13", "가고일", "B", "폐성당 지붕"], ["M14", "오우거", "A", "그란토르 협곡"], ["M15", "미노타우로스", "A", "고대 미궁"], ["M16", "와이번", "A", "드라칸 산맥"], ["M17", "리치", "A", "아르카나 폐탑"], ["M18", "마석 골렘", "A", "버려진 마석 광산"], ["M19", "히드라", "S", "이스릴 독늪"], ["M20", "크라켄", "S", "마레아 외해"], ["M21", "임프", "D", "마왕령 노크티스"], ["M22", "헬하운드", "C", "마왕령 노크티스"], ["M23", "나이트메어", "B", "마왕령 노크티스"], ["M24", "데몬 나이트", "A", "마왕령 노크티스"], ["M25", "아크데몬", "S", "마왕령 노크티스"]];
+const DRAGON_FIRST={'화룡령 볼카라':'화산 동굴','녹룡령 베르단':'태고의 숲','뇌룡령 볼테라':'번개 고원','빙룡령 글라시엔':'빙하 동굴'};
+const pdlg=$('pdlg');let pNat=null;
+function showPlace(id){const p=PLACES.find(x=>x[0]===id);$('pImg').src=`img/place_${id}.webp`;$('pImg').alt=p[2];$('pThumbs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===id))}
+function openNation(nid,first){
+  pNat=nid;const list=PLACES.filter(p=>p[1]===nid);
+  if(nid==='world'){$('pSub').textContent='THE CONTINENT';$('pName').textContent='엘디아 대륙';$('pDesc').textContent='여덟 나라가 자리한 대륙. 나라와 나라를 잇는 여행길과 국경, 그리고 마물에 불탄 마을이 여정의 길목에 있다.';$('pGo').hidden=true}
+  else{const n=N[nid];$('pSub').textContent=`주요 장소 ${list.length-1}곳`;$('pName').textContent=n.n;$('pDesc').textContent=n.d;$('pGo').hidden=false}
+  $('pThumbs').innerHTML=list.map(p=>`<button data-p="${p[0]}" aria-label="${esc(p[2])}"><img src="img/place_${p[0]}.webp" alt="" loading="lazy"><span>${esc(p[2])}</span></button>`).join('');
+  const f=first&&list.find(p=>p[2]===first);showPlace((f||list[0])[0]);
+  if(!pdlg.open)pdlg.showModal();
+}
+$('pThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showPlace(b.dataset.p)});
+$('pClose').onclick=()=>pdlg.close();pdlg.addEventListener('click',e=>{if(e.target===pdlg)pdlg.close()});
+$('pGo').onclick=()=>{pdlg.close();setFilter(pNat);document.getElementById('characters').scrollIntoView()};
+$('openWorld').onclick=()=>openNation('world');
+let mfilter='all';
+function renderMons(){
+  const list=MONS.filter(m=>mfilter==='all'||m[2]===mfilter);
+  $('mfilters').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mfilter));
+  $('mcards').innerHTML=list.map(m=>`<button class="mc" data-mid="${m[0]}" aria-label="${esc(m[1])} 크게 보기"><img src="img/mon_${m[0]}.webp" alt="" loading="lazy"><span class="grade g${m[2]}">${m[2]}</span><div class="tx"><small>${esc(m[3])}</small><h3>${esc(m[1])}</h3></div></button>`).join('');
+}
+$('mfilters').innerHTML=[['all','전체'],['S','S급'],['A','A급'],['B','B급'],['C','C급'],['D','D급']].map(([k,t])=>`<button class="chip" data-m="${k}">${t}</button>`).join('');
+$('mfilters').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mfilter=b.dataset.m;renderMons()}});
+const mdlg=$('mdlg');
+$('mcards').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;const m=MONS.find(x=>x[0]===b.dataset.mid);$('mImg').src=`img/mon_${m[0]}.webp`;$('mImg').alt=m[1];mdlg.showModal()});
+$('mClose').onclick=()=>mdlg.close();mdlg.addEventListener('click',e=>{if(e.target===mdlg)mdlg.close()});
+renderMons();
 render();
 }
 </script>
