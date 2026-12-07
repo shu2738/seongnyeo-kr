@@ -99,10 +99,9 @@ nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
 </style>
 <section class="band" id="continent">
   <div class="wrap">
-    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식이나 아래 나라를 누르면 그 나라의 풍경과 주요 장소를 볼 수 있습니다.</p><div class="orn">✦</div></div>
+    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식을 누르면 그 나라와 용의 영역에 대한 설명, 풍경과 주요 장소를 볼 수 있습니다.</p><div class="orn">✦</div></div>
     <div class="map"><img src="img/map.png" alt="일곱 나라와 네 용의 영역이 있는 엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
     <div class="maptools"><button class="chip" id="openWorld">대륙 전경 · 여행길 보기</button></div>
-    <div class="nations" id="nations"></div>
   </div>
 </section>
 
@@ -329,7 +328,6 @@ const GRADE={"c35": "B", "c34": "S", "c30": "L", "c48": "S", "c47": "A", "c10": 
 const natOf=c=>N[c[1]].n;
 const PINS=NATIONS.filter(n=>n.x!=null).map(n=>({id:n.id,n:n.n,x:n.x,y:n.y,c:n.c}));
 $('pins').innerHTML=PINS.map(n=>`<button class="pin" style="left:${n.x}%;top:${n.y}%${n.c?';--pc:'+n.c:''}" data-id="${n.id}" data-n="${esc(n.n)}" aria-label="${esc(n.n)}"></button>`).join('');
-$('nations').innerHTML=NATIONS.map(n=>`<button class="nat" data-id="${n.id}"><b>${esc(n.n)}</b><span>${esc(n.d)}</span><em>인물 ${C.filter(c=>c[1]===n.id).length}명</em></button>`).join('');
 $('filters').innerHTML=[['all','전체']].concat(NATIONS.map(n=>[n.id,n.n])).map(([id,t])=>`<button class="chip" data-f="${id}">${esc(t)}</button>`).join('');
 
 function render(){
