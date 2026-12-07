@@ -3,234 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>성녀님을 위해 회귀한다</title>
+<title>성녀님을 위해 회귀한다 · 엘디아 기록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 이터널 아카데미 설정집과 같은 결 — 조용하고 엄숙한 성전의 밤
-   IDEA: 성당의 금박 필사본·성유물 목록처럼 넘겨 보는 설정집
-   PICTURE: 성당 속 성녀 셀린이 첫 화면을 채우고, 대륙 지도와 인물 카드가 이어짐
-   COLOUR/TYPE: 깊은 남색 바탕 + 금빛 선, 보라 마석 포인트 / Cinzel + Noto Serif KR + Noto Sans KR
-   LAYOUT: 고정 상단 메뉴 → 히어로 → 이야기 → 대륙 지도 → 인물 도감(나라 필터·팝업) → 푸터 */
-:root{--bg:#060a15;--bg2:#0c1328;--panel:rgba(14,20,40,.78);--panel2:rgba(20,28,54,.92);--line:rgba(216,181,106,.26);--line2:rgba(216,181,106,.55);--gold:#d8b56a;--gold2:#f2dca4;--ivory:#f3eee2;--muted:#a6aec4;--dim:#6f7894;--crystal:#a07fe6;--serif:'Noto Serif KR',serif;--sans:'Noto Sans KR',system-ui,sans-serif;--cin:'Cinzel','Noto Serif KR',serif;--r:14px;color-scheme:dark}
+/* 분위기: 표지처럼 눈 내리는 겨울 밤, 은빛 머리의 성녀와 보랏빛 마석 결정.
+   색: 보랏빛이 도는 검은 밤 + 서리 같은 은백 글자 + 라벤더 마석 포인트 */
+:root{
+  --bg:#0b0912;--bg2:#100d18;--s1:#15121e;--s2:#1b1727;--s3:#231e33;
+  --line:rgba(205,190,255,.13);--line2:rgba(205,190,255,.3);
+  --tx:#efecf6;--mu:#aba5bf;--dim:#716b86;
+  --lav:#cbbcff;--cry:#9c7cff;--frost:#e4e9ff;
+  --serif:'Gowun Batang',serif;--sans:'Noto Sans KR',system-ui,sans-serif;--en:'Cormorant Garamond',serif;
+  --r:12px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.7 var(--sans);overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 32%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 44% 72%,#f2dca466 50%,transparent),radial-gradient(1px 1px at 90% 84%,#fff5 50%,transparent),radial-gradient(1px 1px at 24% 90%,#fff4 50%,transparent);z-index:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 var(--sans);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(156,124,255,.16),transparent 60%),
+ radial-gradient(700px 500px at -10% 110%,rgba(120,140,255,.08),transparent 60%)}
+.snow{position:fixed;inset:-20px 0 0;pointer-events:none;z-index:0;opacity:.55;background-image:
+ radial-gradient(1.6px 1.6px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 30% 60%,#fff 50%,transparent 51%),
+ radial-gradient(2px 2px at 55% 30%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 75% 75%,#fff 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 90% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 45% 85%,#fff 50%,transparent 51%);
+ background-size:420px 420px;animation:fall 26s linear infinite}
+@keyframes fall{to{background-position:60px 420px,-40px 420px,30px 420px,-20px 420px,50px 420px,0 420px}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
 a{color:inherit}
-.band{position:relative;z-index:1;padding:clamp(64px,9vw,120px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.head{text-align:center;margin-bottom:44px}
-.eye{font:500 12px/1 var(--cin);letter-spacing:.32em;color:var(--gold)}
-.head h2{font:700 clamp(30px,4.4vw,42px)/1.2 var(--serif);margin:16px 0 12px;text-wrap:balance}
-.head p{color:var(--muted);margin:0 auto;max-width:640px;font-size:15px}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;color:var(--gold)}
-.orn::before,.orn::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,9,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:22px}
+.logo{font:700 16px var(--serif);text-decoration:none;white-space:nowrap}
+.logo em{font-style:normal;color:var(--lav)}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:7px 13px;border-radius:8px;text-decoration:none;color:var(--mu);font-size:14px;white-space:nowrap}
+.tabs a:hover{color:var(--tx)}
+.tabs a.on{background:var(--s3);color:var(--tx)}
+.cta{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:9px;background:linear-gradient(135deg,#b7a2ff,#8a6bf5);color:#140d24;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.08)}
+.ghost{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:9px;border:1px solid var(--line2);color:var(--tx);text-decoration:none;font-size:14px;background:transparent;cursor:pointer}
+.ghost:hover{background:var(--s2)}
+@media(max-width:640px){.top .cta{display:none}.logo span{display:none}}
+
+main{position:relative;z-index:1}
+.page{display:none;max-width:1180px;margin:auto;padding:56px 20px 80px}
+.page.on{display:block}
+.eye{font:500 13px var(--sans);color:var(--dim);letter-spacing:.06em}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
+.ph{margin-bottom:30px}
+.ph h2{font-size:clamp(30px,4.4vw,44px);margin:8px 0 10px;line-height:1.25}
+.ph p{margin:0;color:var(--mu);max-width:640px}
+
+/* 홈 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;min-height:calc(100svh - 200px)}
+.hero .loc{color:var(--mu);font-size:13px}
+.title{margin:22px 0 22px;font:700 clamp(44px,7vw,84px)/1.12 var(--serif);letter-spacing:-.01em;
+  background:linear-gradient(180deg,#ffffff 10%,#e3dcff 55%,#a991ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(156,124,255,.35))}
+.title small{display:block;font-size:.62em}
+.tag{font:400 19px var(--serif);color:#d9d3ea;margin:0 0 30px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.cover{display:block;text-decoration:none;color:inherit;width:100%;max-width:340px;justify-self:end}
+.cover .lb{font-size:13px;color:var(--mu);margin-bottom:10px}
+.cover .fr{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(156,124,255,.15);transition:.35s}
+.cover:hover .fr{transform:translateY(-4px);box-shadow:0 36px 90px rgba(0,0,0,.65),0 0 40px rgba(156,124,255,.25)}
+.cover img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.cover .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(11,9,18,.92))}
+.cover .cap small{color:var(--lav);font-size:12px}
+.cover .cap b{display:block;font:700 18px var(--serif)}
+.sec{margin-top:76px}
+.sec>h3{font-size:24px;margin-bottom:16px}
+.cards{display:grid;gap:14px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.box .pill{display:inline-block;font-size:12px;border:1px solid var(--line2);border-radius:5px;padding:1px 8px;color:var(--mu)}
+.box h4{font:700 20px var(--serif);margin:12px 0 6px}
+.box p{margin:0;color:var(--mu)}
+.box.acc{border-left:2px solid var(--cry)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;min-height:0}.cover{max-width:360px;justify-self:start}.c2{grid-template-columns:1fr}}
+
+/* 세계관 */
+.world{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapbox{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
+.mapbox img{width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.pin::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pc,var(--lav));box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 16px var(--pc,var(--cry));transition:.2s}
+.pin::after{content:attr(data-n);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 12px var(--serif);color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;margin-top:-8px}
+.pin:hover::before,.pin.on::before{transform:scale(1.4);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mu);font-size:13px;cursor:pointer}
+.chip:hover{color:var(--tx)}
+.chip.on{background:var(--frost);border-color:var(--frost);color:#16121f;font-weight:700}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel .hi{position:relative;cursor:zoom-in;background:#000}
+.panel .hi img{width:100%;aspect-ratio:1216/832;object-fit:contain}
+.panel .bd{padding:20px 22px 24px}
+.panel .bd small{display:inline-block;font-size:12px;color:var(--lav);border:1px solid var(--line2);border-radius:5px;padding:0 8px}
+.panel .bd h3{font-size:26px;margin:10px 0 8px}
+.panel .bd>p{margin:0;color:#d6d1e6}
+.panel h5{font:700 15px var(--serif);margin:22px 0 10px}
+.panel h5 span{font:400 12px var(--sans);color:var(--dim);margin-left:4px}
+.plist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.prow{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;background:var(--s2);border:1px solid var(--line);border-radius:9px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.prow:hover,.prow.on{border-color:var(--line2);background:var(--s3)}
+.prow img{width:96px;aspect-ratio:1216/832;object-fit:cover}
+.prow b{font:700 15px var(--serif)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.mini button{padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
+.mini img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;border-radius:8px;border:1px solid var(--line)}
+.mini button:hover img{border-color:var(--lav)}
+.mini span{display:block;font-size:12px;margin-top:4px;color:var(--mu)}
+@media(max-width:900px){.world{grid-template-columns:1fr}.pin::after{display:none}.pin{width:32px;height:32px}}
+
+/* 인물 */
+.search{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--tx);padding:0 16px;font:inherit}
+.count{color:var(--dim);font-size:13px;margin:12px 0 0}
+.grp{margin-top:34px}
+.grp h3{font-size:22px;margin-bottom:14px}
+.grp h3 span{font:400 13px var(--sans);color:var(--dim);margin-left:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.pc{position:relative;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--s1);overflow:hidden;cursor:pointer;text-align:left;transition:.25s}
+.pc:hover{transform:translateY(-3px);border-color:var(--line2)}
+.pc .im{position:relative;background:#000}
+.pc img{width:100%;aspect-ratio:1216/832;object-fit:contain}
+.pc .tx{padding:10px 13px 12px}
+.pc h4{font:700 17px var(--serif);margin:0}
+.pc small{color:var(--mu);font-size:12px}
+.gb{position:absolute;left:8px;bottom:8px;min-width:24px;height:22px;padding:0 6px;display:grid;place-items:center;border-radius:5px;font:800 12px/1 var(--sans);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.gL{background:linear-gradient(135deg,#ff5a5a,#ffb23f,#ffe94d,#4ddc7a,#4db8ff,#8a6bff,#e05bff);background-size:300% 300%;animation:rb 4s linear infinite;text-shadow:0 1px 2px #000a}
+@keyframes rb{to{background-position:300% 50%}}
+@media (prefers-reduced-motion:reduce){.gL{animation:none}}
+.gS{background:linear-gradient(135deg,#f6d36b,#b8860b);color:#2a1a00}
+.gA{background:#b23b6a}.gB{background:#4a6fc4}.gC{background:#3f8a5a}.gD{background:#666b78}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc h4{font-size:15px}.pc .tx{padding:8px 10px 10px}.pc:hover{transform:none}}
+
+/* 마물 */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.mc{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--s1);overflow:hidden;cursor:pointer;text-align:left;transition:.25s}
+.mc:hover{transform:translateY(-3px);border-color:var(--line2)}
+.mc .im{position:relative}
+.mc .gb{top:8px;bottom:auto}
+.mc img{width:100%;aspect-ratio:1216/832;object-fit:cover}
+.mc .tx{padding:12px 14px 14px}
+.mc .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mc h4{font:700 18px var(--serif);margin:0}
+.mc .hd em{font-style:normal;font-size:12px;color:var(--lav)}
+.mc p{margin:4px 0 0;color:#d6d1e6;font-size:14px}
+.mc small{display:block;color:var(--dim);font-size:12px;margin-top:6px}
+@media(max-width:600px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc h4{font-size:15px}.mc p{font-size:12px}.mc .tx{padding:8px 10px 10px}.mc:hover{transform:none}}
+
+/* 팝업 */
+dialog{padding:0;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);color:var(--tx);max-width:min(980px,96vw);width:100%;max-height:94svh;overflow:auto}
+dialog::backdrop{background:rgba(5,3,10,.82);backdrop-filter:blur(4px)}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(11,9,18,.75);color:var(--tx);font-size:18px;cursor:pointer}
+.dv{position:relative;background:#000}
+.dv img{width:100%;height:auto;max-height:66svh;aspect-ratio:1216/832;object-fit:contain}
+.dv .lab{position:absolute;left:14px;bottom:14px;background:rgba(11,9,18,.82);border:1px solid var(--line2);border-radius:8px;padding:8px 12px 9px}
+.dv .lab b{font:700 20px var(--serif);display:flex;align-items:center;gap:8px}
+.dv .lab .gb{position:static}
+.dv .lab small{color:var(--mu);font-size:12px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.strip button{flex:0 0 auto;width:86px;padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
+.strip img{width:86px;aspect-ratio:1216/832;object-fit:cover;border-radius:6px;border:2px solid transparent}
+.strip button.on img{border-color:var(--lav)}
+.strip span{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+.strip button.on span{color:var(--tx)}
+.info{padding:22px 24px 26px}
+.info h3{font-size:28px}
+.info .sub{color:var(--mu);font-size:14px;margin:2px 0 14px}
+.info dl{display:grid;grid-template-columns:72px 1fr;gap:8px 14px;margin:0}
+.info dt{color:var(--lav);font-size:13px;padding-top:2px}
+.info dd{margin:0;color:#dcd7ea}
+.nx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.lbx{max-width:min(1216px,96vw);width:fit-content;background:#000;overflow:hidden}
+.lbx img{width:auto;height:auto;max-width:calc(96vw - 2px);max-height:calc(94svh - 2px);aspect-ratio:1216/832;object-fit:contain}
+.lbx .x{position:absolute;top:10px;right:10px;margin:0;float:none}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 20px 40px;text-align:center;color:var(--dim);font-size:13px}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
+<header class="top"><div class="in">
+  <a class="logo" href="#home">성녀님을 위해 <em>회귀한다</em></a>
+  <nav class="tabs" aria-label="페이지">
+    <a href="#home" data-p="home">홈</a><a href="#world" data-p="world">세계관</a><a href="#people" data-p="people">인물</a><a href="#beasts" data-p="beasts">마물</a>
+  </nav>
+  <a class="cta" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">프롤로그 웹툰</a>
+</div></header>
 
-<style>
-nav.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:linear-gradient(#060a15ee,#060a15aa);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:.4s}
-nav.top.on{transform:none}
-nav.top .logo{font:500 14px var(--cin);letter-spacing:.18em;color:var(--gold2);text-decoration:none;white-space:nowrap}
-nav.top ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-nav.top ul a{font:400 14px var(--serif);color:var(--muted);text-decoration:none;letter-spacing:.06em;padding:6px 0;border-bottom:1px solid transparent}
-nav.top ul a:hover,nav.top ul a.cur{color:var(--gold2);border-color:var(--gold)}
-@media(max-width:700px){nav.top{flex-direction:column;align-items:flex-start;gap:6px;padding-block:10px}nav.top ul{gap:2px 16px}nav.top ul a{font-size:13px}}
-</style>
-<nav class="top" id="nav">
-  <a class="logo" href="#hero">SAINT · REGRESSION</a>
-  <ul>
-    <li><a href="#continent">대륙</a></li>
-    <li><a href="#characters">인물 도감</a></li>
-    <li><a href="#monsters">몬스터</a></li>
-  </ul>
-</nav>
-
-<style>
-#hero{position:relative;z-index:1;padding-top:64px}
-#hero .fr{position:relative;max-width:1600px;margin:0 auto}
-#hero .fr img{display:block;width:100%;height:auto;aspect-ratio:1216/832}
-#hero .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(#060a1500 45%,#060a15e6 88%,var(--bg))}
-#hero .in{position:absolute;left:0;right:0;bottom:4%;z-index:1;text-align:center;padding:0 16px}
-#hero .sub{font:500 12px var(--cin);letter-spacing:.36em;color:var(--gold)}
-#hero h1{margin:14px 0 8px;font:700 clamp(34px,6.4vw,84px)/1.1 var(--serif);letter-spacing:.04em;background:linear-gradient(#fff8e6,#e9cf8f 55%,#b98d43);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance;filter:drop-shadow(0 2px 12px #000c)}
-#hero .en{font:500 clamp(12px,1.5vw,16px) var(--cin);letter-spacing:.42em;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:14px}
-#hero .en::before,#hero .en::after{content:"";width:48px;height:1px;background:var(--gold)}
-#hero p{color:#e3e6ef;margin:18px auto 24px;font:400 16px/1.9 var(--serif);max-width:560px;text-shadow:0 1px 8px #000}
-@media(max-width:820px){#hero .fr::after{background:linear-gradient(#060a1500 70%,var(--bg))}#hero .in{position:static;padding:24px 16px 8px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;border:1px solid var(--line2);background:#0c132899;color:var(--gold2);font:500 15px var(--serif);letter-spacing:.2em;text-decoration:none;transition:.3s}
-.btn:hover{background:var(--gold);color:#120d04}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-</style>
-<header id="hero">
-  <div class="fr"><img src="img/c35_base.png" alt="성당 안의 성녀 셀린" width="1216" height="832">
-  <div class="in">
-    <div class="sub">A SAINT WHO FORGETS</div>
-    <h1>성녀님을 위해 회귀한다</h1>
-    <div class="en">FOR THE SAINT</div>
-    <p>마왕을 쓰러뜨린 성녀는 몸이 서서히 마석으로 변해 간다.<br>그녀를 살리기 위해, 당신은 시간을 거슬러 돌아왔다.</p>
-    <div class="btns"><a class="btn" href="#continent">대륙 보기</a><a class="btn" href="#characters">인물 도감</a></div>
-  </div></div>
-</header>
-
-
-
-
-<style>
-#continent .map{position:relative;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px #0008}
-#continent .map img{display:block;width:100%;height:auto}
-.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.pin::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--pc,var(--gold2));box-shadow:0 0 0 4px #ffffff33,0 0 18px var(--pc,var(--gold));transition:.25s}
-.pin::after{content:attr(data-n);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px var(--serif);color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;margin-top:-6px}
-.pin:hover::before,.pin.on::before{transform:scale(1.35);background:#fff}
-.pin:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.nations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
-.nat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.25s}
-.nat:hover,.nat.on{border-color:var(--line2);background:var(--panel2)}
-.nat b{font:700 17px var(--serif);color:var(--gold2)}
-.nat span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
-.nat em{font-style:normal;font-size:12px;color:var(--dim)}
-.hint{color:var(--dim);font-size:13px;text-align:center;margin-top:14px}
-@media(max-width:600px){.pin::after{display:none}.pin{width:34px;height:34px}}
-</style>
-<section class="band" id="continent">
-  <div class="wrap">
-    <div class="head"><div class="eye">THE CONTINENT</div><h2>엘디아 대륙</h2><p>지도의 표식을 누르면 그 나라와 용의 영역에 대한 설명, 풍경과 주요 장소를 볼 수 있습니다.</p><div class="orn">✦</div></div>
-    <div class="map"><img src="img/map.png" alt="일곱 나라와 네 용의 영역이 있는 엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div>
-    <div class="maptools"><button class="chip" id="openWorld">대륙 전경 · 여행길 보기</button></div>
+<main>
+<section class="page" id="p-home">
+  <div class="hero">
+    <div>
+      <div class="loc">엘디아 대륙 · 신성국 루미에르 · 마왕이 쓰러진 다음 겨울</div>
+      <h1 class="title"><small>성녀님을 위해</small>회귀한다</h1>
+      <p class="tag">마왕을 쓰러뜨린 성녀는 몸이 서서히 마석으로 굳어 간다.<br>그녀를 살리기 위해, 당신은 시간을 거슬러 돌아왔다.</p>
+      <div class="row"><a class="cta" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">프롤로그 웹툰 보기</a><a class="ghost" href="#people">인물 보기</a></div>
+    </div>
+    <a class="cover" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">
+      <div class="lb">프롤로그 웹툰</div>
+      <div class="fr"><img src="img/cover.jpg" alt="성녀님을 위해 회귀한다 표지" width="640" height="960">
+      <div class="cap"><small>누르면 바로 열린다</small><b>프롤로그 웹툰</b></div></div>
+    </a>
   </div>
-</section>
-
-<style>
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
-.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px var(--serif);cursor:pointer;transition:.2s}
-.chip:hover{border-color:var(--line2);color:var(--gold2)}
-.chip.on{background:var(--gold);border-color:var(--gold);color:#120d04;font-weight:700}
-.chip:focus-visible,.nat:focus-visible,.pc:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.pc{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:.3s}
-.pc:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 18px 40px #0008}
-.pc img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain;background:#03050b;transition:.5s}
-.pc:hover img{filter:brightness(1.08)}
-.pc::after{content:none}
-.pc .tag{position:absolute;top:10px;right:10px;z-index:1;font:600 11px var(--sans);background:#b23b47;color:#fff;border-radius:6px;padding:3px 8px}
-.pc .tag.emo{background:var(--gold);color:#120d04}
-.pc .grade{position:absolute;top:10px;left:10px;z-index:1;min-width:26px;height:26px;display:grid;place-items:center;font:800 14px/1 var(--serif);border-radius:6px;border:1px solid #fff6;color:#fff;box-shadow:0 2px 8px #0008}.pc .grade.gL{background:linear-gradient(135deg,#ff3b3b,#ff9f1a,#ffe63b,#3bdc5a,#3bb4ff,#6a5bff,#d24bff);background-size:300% 300%;animation:rainbow 4s linear infinite;color:#fff;text-shadow:0 1px 2px #000a;border-color:#fff;box-shadow:0 0 10px #fff8}@keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}.pc .grade.gS{background:linear-gradient(135deg,#f6d36b,#b8860b);color:#2a1a00}.pc .grade.gA{background:#b23b6a}.pc .grade.gB{background:#3b6fb2}.pc .grade.gC{background:#3f8a5a}.pc .grade.gD{background:#666b78}
-.pc .tx{padding:12px 14px 14px;border-top:1px solid var(--line)}
-.pc small{font-size:12px;color:var(--gold2)}
-.pc h3{margin:2px 0 6px;font:700 21px/1.25 var(--serif)}
-.pc .pills{display:flex;flex-wrap:wrap;gap:4px}
-.pc .pills span{font-size:11px;border:1px solid #ffffff33;border-radius:999px;padding:1px 8px;color:#d9ddea;background:#0006}
-.count{text-align:center;color:var(--dim);font-size:13px;margin:-18px 0 22px}
-@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc .tx{padding:8px 9px 10px}.pc h3{font-size:16px;margin:1px 0 4px}.pc small{font-size:11px}.pc .pills span{font-size:10px;padding:1px 6px}.pc .tag{top:6px;right:6px;font-size:10px;padding:2px 6px}.pc .grade{top:6px;left:6px;min-width:22px;height:22px;font-size:12px}.pc:hover{transform:none}}
-</style>
-<section class="band" id="characters">
-  <div class="wrap">
-    <div class="head"><div class="eye">CHARACTERS</div><h2>인물 도감</h2><p>카드를 누르면 상세 설정을 볼 수 있습니다. 성녀 셀린은 감정별 일러스트를 넘겨 볼 수 있습니다.</p><div class="orn">✦</div></div>
-    <div class="filters" id="filters"></div>
-    <p class="count" id="count"></p>
-    <div class="cards" id="cards"></div>
-  </div>
-</section>
-
-<style>
-dialog{width:min(1180px,94vw);max-height:92svh;padding:0;border:1px solid var(--line2);border-radius:18px;background:var(--bg);color:var(--ivory);overflow:hidden}
-dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
-.mod{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);max-height:92svh}
-.mod .pic{background:#03050b;display:flex;flex-direction:column;overflow:auto}
-.mod .pic img{display:block;width:100%;height:auto;max-height:72svh;aspect-ratio:1216/832;object-fit:contain}
-.emos{display:flex;flex-wrap:wrap;gap:6px;padding:16px}
-.emos .chip{min-height:36px;padding:0 14px;font-size:13px}
-.mod .info{background:linear-gradient(var(--bg2),#0a1022);padding:30px 28px;overflow:auto;position:relative}
-.mod .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
-.mod .info small{color:var(--gold2);font-size:13px}
-.mod .info h3{font:700 32px/1.25 var(--serif);margin:6px 0 12px}
-.mod .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.mod .badges span{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;color:var(--ivory)}
-.mod dl{margin:0}
-.mod dt{font:600 13px var(--serif);color:var(--gold);letter-spacing:.08em;margin-top:16px}
-.mod dd{margin:4px 0 0;color:#dfe3ee;font-size:15px}
-.mod .nx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-.mod .nx button{min-height:46px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:500 14px var(--serif);cursor:pointer}
-.mod .nx button:hover{color:var(--gold2);background:#d8b56a14}
-@media(max-width:820px){.mod{grid-template-columns:1fr;overflow:auto}.mod .pic,.mod .info{overflow:visible}}
-</style>
-
-<style>
-.maptools{display:flex;justify-content:center;margin-top:18px}
-.pmod{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-height:92svh}
-.pmod .pic{background:#03050b;overflow:auto}
-.pmod .pic>img{display:block;width:100%;height:auto;max-height:72svh;aspect-ratio:1216/832;object-fit:contain}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:12px}
-.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;position:relative}
-.thumbs button.on{border-color:var(--gold2)}
-.thumbs img{display:block;width:100%;aspect-ratio:1216/832;object-fit:cover}
-.thumbs span{position:absolute;left:0;right:0;bottom:0;font:500 11px var(--serif);color:#fff;background:#000a;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pmod .info{background:linear-gradient(var(--bg2),#0a1022);padding:30px 28px;overflow:auto;position:relative}
-.pmod .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
-.pmod .info h3{font:700 28px/1.25 var(--serif);margin:6px 0 12px}
-.pmod .info p{color:#dfe3ee;font-size:15px}
-.pmod .info small{color:var(--gold2);font-size:13px}
-.pmod .go{margin-top:22px;min-height:46px;width:100%;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--gold2);font:600 14px var(--serif);cursor:pointer}
-.pmod .go:hover{background:#d8b56a14}
-@media(max-width:820px){.pmod{grid-template-columns:1fr;overflow:auto}.pmod .pic,.pmod .info{overflow:visible}.thumbs{grid-template-columns:repeat(3,1fr)}}
-.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
-.mc{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:.3s}
-.mc:hover{transform:translateY(-6px);border-color:var(--line2)}
-.mc img{display:block;width:100%;aspect-ratio:1216/832;object-fit:cover}
-.mc .tx{padding:10px 14px 12px;border-top:1px solid var(--line)}
-.mc h3{margin:0;font:700 19px var(--serif)}
-.mc small{font-size:12px;color:var(--gold2)}
-.mc .grade,.pc .grade{position:absolute;top:10px;left:10px;z-index:1;min-width:26px;height:26px;display:grid;place-items:center;font:800 14px/1 var(--serif);border-radius:6px;border:1px solid #fff6;color:#fff;box-shadow:0 2px 8px #0008}
-.mc .grade.gS{background:linear-gradient(135deg,#f6d36b,#b8860b);color:#2a1a00}.mc .grade.gA{background:#b23b6a}.mc .grade.gB{background:#3b6fb2}.mc .grade.gC{background:#3f8a5a}.mc .grade.gD{background:#666b78}
-.lb{width:fit-content;max-width:96vw;max-height:94svh;background:#000;border:1px solid var(--line2);overflow:hidden}
-.lb img{display:block;width:auto;height:auto;max-width:min(1216px,calc(96vw - 2px));max-height:calc(94svh - 2px);aspect-ratio:1216/832;object-fit:contain}
-.lb .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
-@media(max-width:600px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc h3{font-size:15px}.mc small{font-size:10px}.mc .tx{padding:7px 9px 9px}.mc .grade{top:6px;left:6px;min-width:22px;height:22px;font-size:12px}.mc:hover{transform:none}}
-</style>
-<section class="band" id="monsters">
-  <div class="wrap">
-    <div class="head"><div class="eye">MONSTERS</div><h2>몬스터 도감</h2><p>엘디아 대륙에 사는 마물들입니다. 카드를 누르면 크게 볼 수 있습니다.</p><div class="orn">✦</div></div>
-    <div class="filters" id="mfilters"></div>
-    <div class="mcards" id="mcards"></div>
-  </div>
-</section>
-<dialog id="pdlg" aria-labelledby="pName">
-  <div class="pmod">
-    <div class="pic"><img id="pImg" alt=""><div class="thumbs" id="pThumbs"></div></div>
-    <div class="info">
-      <button class="x" id="pClose" aria-label="닫기" autofocus>✕</button>
-      <small id="pSub"></small>
-      <h3 id="pName"></h3>
-      <p id="pDesc"></p>
-      <button class="go" id="pGo">이 나라 인물 보기 →</button>
+  <div class="sec">
+    <h3>여정이 시작되는 자리</h3>
+    <div class="cards c2">
+      <div class="box"><span class="pill">시작 설정</span><h4>본편</h4><p>성녀를 잃은 당신은 피의 여신 앞에 선다. 무엇을 대가로 내놓을지 고르는 그 순간부터, 두 번째 여정이 시작된다.</p></div>
+      <div class="box acc"><span class="pill">시작 설정</span><h4>자유 설정</h4><p>누구로, 어디서, 어떤 순간부터 시작할지 전부 첫 입력으로 정한다. 정해진 시작 장면은 없다.</p></div>
     </div>
   </div>
-</dialog>
-<dialog id="mdlg" class="lb" aria-label="몬스터 크게 보기"><button class="x" id="mClose" aria-label="닫기">✕</button><img id="mImg" alt=""></dialog>
+</section>
+
+<section class="page" id="p-world">
+  <div class="ph"><div class="eye">세계관</div><h2>엘디아 대륙</h2><p>일곱 나라와 네 용의 영역. 지도의 표식이나 아래 이름을 누르면 그곳의 설명과 풍경, 주요 장소, 사는 인물을 볼 수 있다.</p></div>
+  <div class="world">
+    <div><div class="mapbox"><img src="img/map.png" alt="엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div><div class="chips" id="wchips"></div></div>
+    <div class="panel" id="wpanel"></div>
+  </div>
+</section>
+
+<section class="page" id="p-people">
+  <div class="ph"><div class="eye">인물</div><h2>엘디아에 남은 이름들</h2><p>카드를 누르면 감정별 일러스트를 넘겨 볼 수 있다. 이미지 왼쪽 아래 글자는 등급이다.</p></div>
+  <input class="search" id="q" type="search" placeholder="이름이나 직업으로 찾기" aria-label="이름이나 직업으로 찾기">
+  <div class="chips" id="pchips"></div>
+  <p class="count" id="pcount"></p>
+  <div id="groups"></div>
+</section>
+
+<section class="page" id="p-beasts">
+  <div class="ph"><div class="eye">마물</div><h2>대륙을 떠도는 것들</h2><p>카드를 누르면 크게 볼 수 있다.</p></div>
+  <div class="chips" id="mchips"></div>
+  <div class="mgrid" id="mgrid" style="margin-top:18px"></div>
+</section>
+</main>
+
 <dialog id="dlg" aria-labelledby="dName">
-  <div class="mod">
-    <div class="pic"><img id="dImg" alt=""><div class="emos" id="dEmos"></div></div>
-    <div class="info">
-      <button class="x" id="dClose" aria-label="닫기" autofocus>✕</button>
-      <small id="dNation"></small>
-      <h3 id="dName"></h3>
-      <div class="badges" id="dBadges"></div>
-      <dl id="dList"></dl>
-      <div class="nx"><button id="dPrev">← 이전 인물</button><button id="dNext">다음 인물 →</button></div>
-    </div>
-  </div>
+  <button class="x" id="dX" aria-label="닫기" autofocus>✕</button>
+  <div class="dv"><img id="dImg" alt=""><div class="lab"><b><span class="gb" id="dG"></span><span id="dLab"></span></b><small id="dLabS"></small></div></div>
+  <div class="strip" id="dStrip"></div>
+  <div class="info"><h3 id="dName"></h3><p class="sub" id="dSub"></p><dl id="dList"></dl>
+  <div class="nx"><button class="ghost" id="dPrev">← 이전 인물</button><button class="ghost" id="dNext">다음 인물 →</button></div></div>
 </dialog>
+<dialog id="lb" class="lbx" aria-label="크게 보기"><button class="x" id="lbX" aria-label="닫기">✕</button><img id="lbImg" alt=""></dialog>
 
-<style>
-footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:40px 16px 48px;text-align:center;color:var(--dim);font-size:13px}
-footer b{display:block;font:500 15px var(--cin);letter-spacing:.2em;color:var(--gold2);margin-bottom:8px}
-</style>
-<footer><b>SAINT · REGRESSION</b>「성녀님을 위해 회귀한다」 설정집 · © 2026</footer>
+<footer>「성녀님을 위해 회귀한다」 세계관 기록 · 엘디아 대륙</footer>
 
 <script>
 {
@@ -319,90 +342,98 @@ const EMO12=['base','smile','surprise','sad','angry','question','shy','battle','
 const MALE=['c01','c02','c12','c42','c51','c39','c31','c04','c10','c30'];
 const emoList=id=>id==='c62'?EMO12.filter(k=>!['kiss','love','battle'].includes(k)):id==='c63'?EMO12.filter(k=>k!=='battle'):id==='c35'?EMO.map(x=>x[0]):id==='c58'?EMO12.filter(k=>k!=='kiss'&&k!=='love'):MALE.includes(id)?EMO12.filter(k=>!['shy','kiss','love'].includes(k)):EMO12;
 const imgSrc=(id,k)=>`img/${id}_${k}.${k==='base'||id==='c35'?'png':'webp'}`;
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const $=id=>document.getElementById(id);
-let filter='all',shown=[],cur=0;
-
 const ABIL={"c35": "치유와 정화의 신성력. 마석병으로 힘을 쓸수록 몸이 굳어 간다", "c01": "성검술 · 신성한 빛을 두른 대검으로 마물을 베는 성기사 검술", "c02": "신탁 · 신의 뜻을 듣고 대규모 축복 결계를 펼친다", "c40": "기억 열람 · 손댄 책의 내용을 한 번에 머리에 새긴다", "c58": "작은 빛 · 아직 서툰 치유의 빛, 셀린을 닮은 재능", "c12": "방벽의 맹세 · 셀린을 지키는 순간 빛의 방패가 몸을 감싼다", "c19": "축복의 노래 · 기도를 노래하면 주변의 상처가 조금씩 아문다", "c60": "성창술 · 빛의 창을 만들어 던지는 견습 성기사 기술", "c08": "약초 감별 · 어떤 풀이든 효능과 독을 한눈에 알아본다", "c20": "안식의 손길 · 손을 얹으면 고통과 공포가 가라앉는다", "c46": "왕가의 위엄 · 목소리에 마력이 실려 상대를 굴복시킨다", "c42": "검왕의 일격 · 전성기를 지났어도 한 번의 베기로 전장을 가른다", "c32": "사자 검술 · 붉은 투기를 두른 압도적인 돌격", "c33": "수호 검술 · 공주를 지키는 동안 반응 속도가 극한까지 오른다", "c16": "불굴 · 쓰러져도 다시 일어나는 끈기와 회복력", "c06": "무기 감정 · 어떤 무기든 쥐면 약점과 다루는 법을 안다", "c23": "은신 · 숨을 죽이면 누구의 눈에도 띄지 않는다", "c14": "치유 마법 · 졸린 얼굴로 중상도 순식간에 낫게 한다", "c53": "환대의 온기 · 그녀가 차린 음식은 피로와 마력을 회복시킨다", "c50": "그림자 걸음 · 그림자에서 그림자로 순간 이동한다", "c43": "별읽기 · 별의 배치로 가까운 미래를 엿본다", "c51": "금서 봉인술 · 위험한 마법을 봉인하고 사슬로 묶는다", "c34": "대마법 · 일곱 계통 마법을 모두 다루는 대륙 최강의 마법사", "c49": "마력 분석 · 마법진을 보는 것만으로 구조를 해독한다", "c13": "원소 마법 · 불·물·바람을 정교하게 섞어 쓰는 교수의 마법", "c28": "폭염 마법 · 감정이 고조될수록 불꽃이 커진다", "c15": "바람 비행 · 빗자루 없이도 바람을 타고 하늘을 난다", "c38": "마도구 제작 · 무엇이든 마법 도구로 바꿔 놓는다", "c05": "소환술 · 계약한 마수와 정령을 불러낸다", "c57": "서적 마법 · 책 속 문장을 현실로 불러낸다", "c45": "세계수의 축복 · 숲의 생명력을 빌려 대지를 되살린다", "c39": "수호의 가지 · 세계수의 가지를 방패와 검으로 바꾼다", "c18": "성수 의식 · 하이엘프의 고대 정화 마법", "c41": "정령술 · 바람 정령과 대화하고 그 힘을 빌린다", "c59": "정령 화살 · 바람을 실은 화살이 반드시 표적을 꿰뚫는다", "c29": "사자의 포효 · 포효 한 번에 적의 전의를 꺾는다", "c52": "초감각 청력 · 멀리서 나는 작은 소리까지 듣는다", "c27": "둔갑술 · 너구리 수인의 변신 술법으로 다른 모습이 된다", "c55": "추적 · 냄새와 흔적으로 어떤 대상이든 찾아낸다", "c36": "여우불 · 환영을 보여 주는 주황빛 여우불", "c31": "산의 혈맥 · 대지를 울려 바위를 일으킨다", "c04": "명장의 단조 · 마석을 녹여 전설급 무기를 만든다", "c44": "룬 각인 · 새긴 룬에 따라 물건에 마법 효과를 부여한다", "c61": "괴력 · 맨손으로 바위를 부수는 드워프의 힘", "c54": "불꽃 친화 · 화상을 입지 않고 용광로 불을 다룬다", "c48": "화염 · 모든 것을 태우는 용의 불꽃", "c47": "생장의 숨결 · 숨결 한 번에 숲이 자라난다", "c10": "뇌격 · 번개가 되어 순식간에 이동하고 내리친다", "c37": "빙결 · 숨결로 주변을 통째로 얼린다", "c21": "해류 지배 · 바다의 흐름과 파도를 다스린다", "c56": "신탁의 노래 · 해신의 목소리를 노래로 전한다", "c26": "산호 재생 · 산호와 바다 생물을 되살린다", "c22": "수압 창술 · 물을 압축한 삼지창 공격", "c30": "마왕의 권능 · 마기로 공간과 마물을 지배한다", "c03": "중력 조작 · 주변의 중력을 무겁게 짓누른다", "c17": "시간 정리 · 일정과 시간을 아주 잠깐 멈춰 세운다", "c24": "매혹 · 눈을 맞춘 상대의 비밀을 끌어낸다", "c25": "흑마법 · 그림자 사슬로 상대를 구속한다", "c09": "마검술 · 검은 마기를 두른 검으로 결계를 베어 낸다", "c11": "저주 해제 · 마왕가의 피로 저주를 풀어낸다", "c07": "마석 연성 · 마석을 다뤄 마석병의 비밀에 닿아 있다", "c63": "검성 · 대륙에서 검 하나로 정점에 오른 떠돌이 검사"};
 const GRADE={"c35": "B", "c34": "S", "c30": "L", "c48": "S", "c47": "A", "c10": "S", "c37": "S", "c42": "A", "c45": "S", "c21": "A", "c01": "A", "c02": "S", "c12": "A", "c32": "A", "c03": "C", "c09": "S", "c18": "A", "c31": "A", "c39": "A", "c05": "A", "c51": "A", "c13": "A", "c25": "A", "c29": "A", "c46": "A", "c33": "B", "c14": "B", "c50": "B", "c43": "B", "c49": "B", "c28": "B", "c57": "B", "c41": "B", "c59": "B", "c55": "B", "c04": "B", "c44": "B", "c61": "B", "c22": "B", "c17": "B", "c24": "B", "c11": "A", "c07": "B", "c56": "B", "c19": "C", "c60": "C", "c16": "C", "c06": "C", "c23": "C", "c53": "C", "c15": "C", "c38": "C", "c52": "C", "c27": "C", "c36": "C", "c54": "C", "c26": "C", "c20": "C", "c58": "D", "c40": "C", "c08": "D", "c62": "D", "c63": "L"};
-const natOf=c=>N[c[1]].n;
-const PINS=NATIONS.filter(n=>n.x!=null).map(n=>({id:n.id,n:n.n,x:n.x,y:n.y,c:n.c}));
-$('pins').innerHTML=PINS.map(n=>`<button class="pin" style="left:${n.x}%;top:${n.y}%${n.c?';--pc:'+n.c:''}" data-id="${n.id}" data-n="${esc(n.n)}" aria-label="${esc(n.n)}"></button>`).join('');
-$('filters').innerHTML=[['all','전체']].concat(NATIONS.map(n=>[n.id,n.n])).map(([id,t])=>`<button class="chip" data-f="${id}">${esc(t)}</button>`).join('');
-
-function render(){
-  shown=C.filter(c=>filter==='all'||c[1]===filter);
-  document.querySelectorAll('.chip[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
-  document.querySelectorAll('.nat,.pin').forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
-  $('count').textContent=`${filter==='all'?'전체':N[filter].n} · ${shown.length}명`;
-  $('cards').innerHTML=shown.map((c,i)=>`<button class="pc" data-i="${i}" aria-label="${esc(c[2])} 상세 보기"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="tag">${esc(natOf(c))}</span><span class="grade g${GRADE[c[0]]}">${GRADE[c[0]]}</span><div class="tx"><small>${esc(natOf(c))}${c[4]?' · '+esc(c[4]):''}</small><h3>${esc(c[2])}</h3><div class="pills"><span>${esc(c[5])}</span><span>${esc(c[3])}</span></div></div></button>`).join('');
-}
-function setFilter(f){filter=f;render()}
-document.addEventListener('click',e=>{
-  const f=e.target.closest('[data-f]');if(f){setFilter(f.dataset.f);return}
-  const n=e.target.closest('.nat,.pin');if(n){if(!PLACES.some(p=>p[1]===n.dataset.id)){setFilter(n.dataset.id);document.getElementById('characters').scrollIntoView();return}openNation(n.dataset.id);return}
-  const p=e.target.closest('.pc');if(p){open(+p.dataset.i)}
-});
-
-const dlg=$('dlg');
-function showEmo(c,key){
-  $('dImg').src=imgSrc(c[0],key);$('dImg').alt=`${c[2]} ${EMO.find(x=>x[0]===key)[1]}`;
-  $('dEmos').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.e===key));
-}
-function open(i){
-  cur=(i+shown.length)%shown.length;const c=shown[cur];
-  $('dNation').textContent=natOf(c)+(c[4]?' · '+c[4]:'');
-  $('dName').textContent=c[2];
-  $('dBadges').innerHTML=[c[5],c[3]].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
-  const rows=[['소속',N[c[1]].n],['등급',GRADE[c[0]]+'급'],['직업',c[4]],['능력',ABIL[c[0]]],['성격',c[5]],['주 무대',c[6]],['외형',c[7]]].filter(r=>r[1]);
-  $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
-  $('dEmos').innerHTML=emoList(c[0]).map(k=>`<button class="chip" data-e="${k}">${EMO.find(x=>x[0]===k)[1]}</button>`).join('');
-  showEmo(c,'base');
-  if(!dlg.open)dlg.showModal();
-}
-$('dEmos').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)showEmo(shown[cur],b.dataset.e)});
-$('dClose').onclick=()=>dlg.close();
-$('dPrev').onclick=()=>open(cur-1);$('dNext').onclick=()=>open(cur+1);
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
-
-const nav=$('nav');
-const onScroll=()=>nav.classList.toggle('on',true);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-const secs=['continent','characters','monsters'].map(id=>document.getElementById(id));
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nav.querySelectorAll('ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-secs.forEach(s=>io.observe(s));
-
 const PLACES=[["P01", "world", "엘디아 대륙 전경"], ["P02", "holy", "신성국 루미에르 전경"], ["P03", "holy", "대성당 외관"], ["P04", "holy", "대성당 예배당"], ["P05", "holy", "성당 도서관"], ["P06", "holy", "고아원"], ["P07", "holy", "고아원 앞 초원"], ["P08", "holy", "성기사단 훈련장"], ["P09", "holy", "성도 거리"], ["P10", "knight", "발하임 기사왕국 전경"], ["P11", "knight", "왕성 외관"], ["P12", "knight", "왕궁 알현실"], ["P13", "knight", "왕궁 정원"], ["P14", "knight", "기사단 훈련장"], ["P15", "knight", "성하 마을 거리"], ["P16", "knight", "여관"], ["P17", "knight", "무기 상점"], ["P18", "magic", "아르카나 마법왕국 전경"], ["P19", "magic", "마탑"], ["P20", "magic", "마탑 연구실"], ["P21", "magic", "마법학교 교실"], ["P22", "magic", "마법도시 거리"], ["P23", "magic", "마도구 상점"], ["P24", "magic", "마법 도서관"], ["P25", "magic", "금서고"], ["P26", "elf", "엘프왕국 이스릴 전경"], ["P27", "elf", "세계수"], ["P28", "elf", "세계수 왕궁"], ["P29", "elf", "깊은 숲"], ["P30", "elf", "엘프 마을"], ["P31", "elf", "숲속 찻집"], ["P32", "elf", "숲속 투기장"], ["P33", "elf", "정령의 샘"], ["P34", "dwarf", "그란토르 산악왕국 전경"], ["P35", "dwarf", "산악 관문"], ["P36", "dwarf", "드워프 알현실"], ["P37", "dwarf", "대장간"], ["P38", "dwarf", "룬 공방"], ["P39", "dwarf", "드워프 술집"], ["P40", "dwarf", "마석 광산"], ["P42", "dfire", "화산 동굴"], ["P43", "dgreen", "태고의 숲"], ["P44", "dthunder", "번개 고원"], ["P45", "dice", "빙하 동굴"], ["P46", "sea", "해저왕국 마레아 전경"], ["P47", "sea", "해안 항구"], ["P48", "sea", "해저 궁전"], ["P49", "sea", "해신 신전"], ["P50", "sea", "산호 정원"], ["P51", "sea", "침몰선"], ["P52", "demon", "마왕령 노크티스 전경"], ["P53", "demon", "마왕성 외관"], ["P54", "demon", "마왕성 알현실"], ["P55", "demon", "마계 도시 거리"], ["P56", "demon", "흑마법 훈련장"], ["P57", "demon", "마석 연구실"], ["P58", "world", "대륙 여행길"], ["P59", "world", "국경 관문"], ["P60", "world", "야영지"], ["P61", "world", "불타는 마을"]];
 const MONS=[["M01", "슬라임", "D", "신성국 루미에르 숲길"], ["M02", "고블린", "D", "발하임 기사왕국 숲"], ["M03", "코볼트", "D", "그란토르 광산"], ["M04", "자이언트 배트", "D", "그란토르 동굴"], ["M05", "오크", "C", "발하임 기사왕국 국경"], ["M06", "홉고블린", "C", "발하임 폐허 요새"], ["M07", "다이어울프", "C", "북부 설원 숲"], ["M08", "스켈레톤", "C", "고대 지하 묘지"], ["M09", "트롤", "B", "그란토르 산길"], ["M10", "하피", "B", "뇌룡령 볼테라 절벽"], ["M11", "리자드맨", "B", "이스릴 늪지"], ["M12", "미믹", "B", "고대 던전"], ["M13", "가고일", "B", "폐성당 지붕"], ["M14", "오우거", "A", "그란토르 협곡"], ["M15", "미노타우로스", "A", "고대 미궁"], ["M16", "와이번", "A", "화룡령 볼카라 산맥"], ["M17", "리치", "A", "아르카나 폐탑"], ["M18", "마석 골렘", "A", "버려진 마석 광산"], ["M19", "히드라", "S", "이스릴 독늪"], ["M20", "크라켄", "S", "마레아 외해"], ["M21", "임프", "D", "마왕령 노크티스"], ["M22", "헬하운드", "C", "마왕령 노크티스"], ["M23", "나이트메어", "B", "마왕령 노크티스"], ["M24", "데몬 나이트", "A", "마왕령 노크티스"], ["M25", "아크데몬", "S", "마왕령 노크티스"]];
-const plabel=p=>p[2];
-const pdlg=$('pdlg');let pNat=null;
-function showPlace(id){const p=PLACES.find(x=>x[0]===id);$('pImg').src=`img/place_${id}.webp`;$('pImg').alt=p[2];$('pThumbs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===id))}
-function openNation(nid,first){
-  pNat=nid;let list=PLACES.filter(p=>p[1]===nid);
-  if(nid==='world'){$('pSub').textContent='THE CONTINENT';$('pName').textContent='엘디아 대륙';$('pDesc').textContent='일곱 나라와 네 용의 영역이 자리한 대륙. 나라와 나라를 잇는 여행길과 국경, 그리고 마물에 불탄 마을이 여정의 길목에 있다.';$('pGo').hidden=true}
-  else{const n=N[nid];$('pSub').textContent=list[0][2].endsWith('전경')?`주요 장소 ${list.length-1}곳`:'용의 영역';$('pGo').textContent=list[0][2].endsWith('전경')?'이 나라 인물 보기 →':'이 영역 인물 보기 →';$('pName').textContent=n.n;$('pDesc').textContent=n.d;$('pGo').hidden=false}
-  $('pThumbs').innerHTML=list.map(p=>`<button data-p="${p[0]}" aria-label="${esc(p[2])}"><img src="img/place_${p[0]}.webp" alt="" loading="lazy"><span>${esc(plabel(p))}</span></button>`).join('');
-  const f=first&&list.find(p=>p[2]===first);showPlace((f||list[0])[0]);
-  if(!pdlg.open)pdlg.showModal();
+
+const MDESC={M01:'숲길에서 튀어나오는 말랑한 덩어리. 겁만 주면 흩어진다',M02:'숲에 숨어 지나가는 여행자를 노린다',M03:'광산 깊은 곳에서 광맥을 지키는 작은 수인형 마물',M04:'동굴 천장에 매달려 있다가 떼로 날아든다',M05:'국경을 넘나드는 거대한 녹색 전사',M06:'고블린을 부리는 체격 좋은 지휘관',M07:'눈 덮인 숲을 무리 지어 사냥하는 검은 늑대',M08:'지하 묘지를 떠도는 녹슨 해골 병사',M09:'다리 밑에 숨어 통행료를 요구하는 거구',M10:'번개 고원의 절벽에 둥지를 튼 새 마물',M11:'늪지에 사는 삼지창의 도마뱀 전사',M12:'보물 상자인 척 입을 벌리고 기다린다',M13:'폐성당 지붕 위 석상. 밤이면 눈을 뜬다',M14:'협곡에 사는 뼈 몽둥이의 거인',M15:'고대 미궁을 지키는 황소 머리의 파수꾼',M16:'화산 산맥을 나는 두 다리의 비룡',M17:'폐탑에서 영생을 좇는 불사의 마도사',M18:'마석을 품고 움직이는 거대한 돌 인형',M19:'독늪 깊은 곳의 머리 여럿 달린 뱀',M20:'바다 밑에서 배를 끌어내리는 거대한 촉수',M21:'마왕령의 하급 악마. 장난과 속임수를 즐긴다',M22:'불꽃 갈기를 두른 마왕령의 사냥개',M23:'보랏빛 불꽃을 두른 악마의 말',M24:'마왕을 섬기는 검은 갑주의 기사',M25:'마왕령 깊은 곳의 상급 악마'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const EL=k=>(EMO.find(x=>x[0]===k)||[k,k])[1];
+const natOf=c=>N[c[1]].n;
+const placeImg=id=>`img/place_${id}.webp`;
+
+/* 라우팅 */
+const PAGES=['home','world','people','beasts'];
+function route(){let h=location.hash.slice(1)||'home';if(!PAGES.includes(h))h='home';
+  PAGES.forEach(p=>$('p-'+p).classList.toggle('on',p===h));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===h));
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* 세계관 */
+const REG=NATIONS.concat([{id:'world',n:'대륙 · 여행길',d:'일곱 나라와 네 용의 영역이 자리한 대륙. 나라와 나라를 잇는 여행길과 국경, 그리고 마물에 불탄 마을이 여정의 길목에 있다.'}]);
+const RN=Object.fromEntries(REG.map(r=>[r.id,r]));
+let wcur='holy',wimg=null;
+$('pins').innerHTML=NATIONS.filter(n=>n.x!=null).map(n=>`<button class="pin" style="left:${n.x}%;top:${n.y}%${n.c?';--pc:'+n.c:''}" data-r="${n.id}" data-n="${esc(n.n)}" aria-label="${esc(n.n)}"></button>`).join('');
+$('wchips').innerHTML=REG.map(r=>`<button class="chip" data-r="${r.id}">${esc(r.n)}</button>`).join('');
+function renderWorld(){
+  const r=RN[wcur],pl=PLACES.filter(p=>p[1]===wcur),ppl=C.filter(c=>c[1]===wcur);
+  if(!wimg||!pl.some(p=>p[0]===wimg))wimg=pl[0]?pl[0][0]:null;
+  const isDragon=wcur[0]==='d'&&wcur!=='demon';
+  const tag=wcur==='world'?'대륙':wcur==='free'?'떠돌이':isDragon?'용의 영역':'나라';
+  $('wpanel').innerHTML=(wimg?`<div class="hi" id="whi" title="크게 보기"><img src="${placeImg(wimg)}" alt="${esc(pl.find(p=>p[0]===wimg)[2])}"></div>`:'')+
+   `<div class="bd"><small>${tag}</small><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p>`+
+   (pl.length?`<h5>주요 장소<span>${pl.length}곳</span></h5><div class="plist">${pl.map(p=>`<button class="prow${p[0]===wimg?' on':''}" data-pl="${p[0]}"><img src="${placeImg(p[0])}" alt="" loading="lazy"><b>${esc(p[2])}</b></button>`).join('')}</div>`:'')+
+   (ppl.length?`<h5>인물<span>${ppl.length}명</span></h5><div class="mini">${ppl.map(c=>`<button data-c="${c[0]}"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span>${esc(c[2])}</span></button>`).join('')}</div>`:'')+`</div>`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===wcur));
 }
-$('pThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showPlace(b.dataset.p)});
-$('pClose').onclick=()=>pdlg.close();pdlg.addEventListener('click',e=>{if(e.target===pdlg)pdlg.close()});
-$('pGo').onclick=()=>{pdlg.close();setFilter(pNat);document.getElementById('characters').scrollIntoView()};
-$('openWorld').onclick=()=>openNation('world');
-let mfilter='all';
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-r]');if(r){wcur=r.dataset.r;wimg=null;renderWorld();if(innerWidth<900&&r.classList.contains('pin'))$('wpanel').scrollIntoView({behavior:'smooth'});return}
+  const pl=e.target.closest('[data-pl]');if(pl){wimg=pl.dataset.pl;renderWorld();return}
+  if(e.target.closest('#whi')){openLB($('whi').querySelector('img').src,'');return}
+  const mc=e.target.closest('[data-c]');if(mc){const c=C.find(x=>x[0]===mc.dataset.c);shown=C.filter(x=>x[1]===c[1]);openP(shown.indexOf(c));return}
+});
+
+/* 인물 */
+let pf='all',shown=[],cur=0;
+$('pchips').innerHTML=[['all','전체']].concat(NATIONS.map(n=>[n.id,n.n])).map(([k,t])=>`<button class="chip" data-pf="${k}">${esc(t)}</button>`).join('');
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b){pf=b.dataset.pf;renderPeople()}});
+$('q').addEventListener('input',renderPeople);
+function renderPeople(){
+  const q=$('q').value.trim();
+  const list=C.filter(c=>(pf==='all'||c[1]===pf)&&(!q||c[2].includes(q)||(c[4]||'').includes(q)));
+  shown=list;
+  document.querySelectorAll('[data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
+  $('pcount').textContent=`${list.length}명`;
+  $('groups').innerHTML=NATIONS.map(n=>{const g=list.filter(c=>c[1]===n.id);if(!g.length)return'';
+    return `<div class="grp"><h3>${esc(n.n)}<span>${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${list.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="gb g${GRADE[c[0]]}">${GRADE[c[0]]}</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[4]||natOf(c))}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없다.</p>';
+}
+$('groups').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openP(+b.dataset.i)});
+
+const dlg=$('dlg');
+function showEmo(c,k){$('dImg').src=imgSrc(c[0],k);$('dImg').alt=`${c[2]} ${EL(k)}`;$('dStrip').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.e===k))}
+function openP(i){
+  cur=(i+shown.length)%shown.length;const c=shown[cur];const g=GRADE[c[0]];
+  $('dG').className='gb g'+g;$('dG').textContent=g;$('dLab').textContent=c[2];$('dLabS').textContent=natOf(c)+(c[4]?' · '+c[4]:'');
+  $('dName').textContent=c[2];$('dSub').textContent=[natOf(c),c[4],g+'급'].filter(Boolean).join(' · ');
+  const rows=[['소속',natOf(c)],['성별',c[3]],['성격',c[5]],['능력',ABIL[c[0]]],['주 무대',c[6]],['외형',c[7]]].filter(r=>r[1]);
+  $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('dStrip').innerHTML=emoList(c[0]).map(k=>`<button data-e="${k}"><img src="${imgSrc(c[0],k)}" alt="" loading="lazy"><span>${EL(k)}</span></button>`).join('');
+  showEmo(c,'base');$('dPrev').hidden=$('dNext').hidden=shown.length<2;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+$('dStrip').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)showEmo(shown[cur],b.dataset.e)});
+$('dX').onclick=()=>dlg.close();$('dPrev').onclick=()=>openP(cur-1);$('dNext').onclick=()=>openP(cur+1);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openP(cur-1);if(e.key==='ArrowRight')openP(cur+1)});
+
+/* 마물 */
+let mf='all';
+$('mchips').innerHTML=[['all','전체'],['S','S급'],['A','A급'],['B','B급'],['C','C급'],['D','D급']].map(([k,t])=>`<button class="chip" data-mf="${k}">${t}</button>`).join('');
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){mf=b.dataset.mf;renderMons()}});
 function renderMons(){
-  const list=MONS.filter(m=>mfilter==='all'||m[2]===mfilter);
-  $('mfilters').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mfilter));
-  $('mcards').innerHTML=list.map(m=>`<button class="mc" data-mid="${m[0]}" aria-label="${esc(m[1])} 크게 보기"><img src="img/mon_${m[0]}.webp" alt="" loading="lazy"><span class="grade g${m[2]}">${m[2]}</span><div class="tx"><small>${esc(m[3])}</small><h3>${esc(m[1])}</h3></div></button>`).join('');
+  document.querySelectorAll('[data-mf]').forEach(b=>b.classList.toggle('on',b.dataset.mf===mf));
+  $('mgrid').innerHTML=MONS.filter(m=>mf==='all'||m[2]===mf).map(m=>`<button class="mc" data-m="${m[0]}" aria-label="${esc(m[1])} 크게 보기"><div class="im"><img src="img/mon_${m[0]}.webp" alt="" loading="lazy"><span class="gb g${m[2]}">${m[2]}</span></div><div class="tx"><div class="hd"><h4>${esc(m[1])}</h4><em>${m[2]}급</em></div><p>${esc(MDESC[m[0]]||'')}</p><small>${esc(m[3])}</small></div></button>`).join('');
 }
-$('mfilters').innerHTML=[['all','전체'],['S','S급'],['A','A급'],['B','B급'],['C','C급'],['D','D급']].map(([k,t])=>`<button class="chip" data-m="${k}">${t}</button>`).join('');
-$('mfilters').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mfilter=b.dataset.m;renderMons()}});
-const mdlg=$('mdlg');
-$('mcards').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;const m=MONS.find(x=>x[0]===b.dataset.mid);$('mImg').src=`img/mon_${m[0]}.webp`;$('mImg').alt=m[1];mdlg.showModal()});
-$('mClose').onclick=()=>mdlg.close();mdlg.addEventListener('click',e=>{if(e.target===mdlg)mdlg.close()});
-renderMons();
-render();
+$('mgrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const m=MONS.find(x=>x[0]===b.dataset.m);openLB(`img/mon_${m[0]}.webp`,m[1])}});
+
+const lb=$('lb');
+function openLB(src,alt){$('lbImg').src=src;$('lbImg').alt=alt;lb.showModal()}
+$('lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+renderWorld();renderPeople();renderMons();route();
 }
 </script>
 </body>
