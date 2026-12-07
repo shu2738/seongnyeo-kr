@@ -68,14 +68,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 .title small{display:block;font-size:.62em}
 .tag{font:400 19px var(--serif);color:#d9d3ea;margin:0 0 30px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.cover{display:block;text-decoration:none;color:inherit;width:100%;max-width:340px;justify-self:end}
+.cover{display:block;padding:0;border:0;background:none;cursor:pointer;text-align:left;width:100%;max-width:340px;justify-self:end}
 .cover .lb{font-size:13px;color:var(--mu);margin-bottom:10px}
 .cover .fr{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(156,124,255,.15);transition:.35s}
 .cover:hover .fr{transform:translateY(-4px);box-shadow:0 36px 90px rgba(0,0,0,.65),0 0 40px rgba(156,124,255,.25)}
-.cover img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.cover .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(11,9,18,.92))}
-.cover .cap small{color:var(--lav);font-size:12px}
-.cover .cap b{display:block;font:700 18px var(--serif)}
+.cover img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#000}
+.cover .cap{padding:12px 2px 0}
+.cover .cap small{display:block;color:var(--mu);font-size:12px}
+.cover .cap b{display:block;font:700 17px var(--serif)}
 .sec{margin-top:76px}
 .sec>h3{font-size:24px;margin-bottom:16px}
 .cards{display:grid;gap:14px}
@@ -85,7 +85,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 .box h4{font:700 20px var(--serif);margin:12px 0 6px}
 .box p{margin:0;color:var(--mu)}
 .box.acc{border-left:2px solid var(--cry)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;min-height:0}.cover{max-width:360px;justify-self:start}.c2{grid-template-columns:1fr}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;min-height:0}.cover{max-width:300px;justify-self:start}.c2{grid-template-columns:1fr}}
 
 /* 세계관 */
 .world{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -184,6 +184,8 @@ dialog::backdrop{background:rgba(5,3,10,.82);backdrop-filter:blur(4px)}
 .lbx img{width:auto;height:auto;max-width:calc(96vw - 2px);max-height:calc(94svh - 2px);aspect-ratio:1216/832;object-fit:contain}
 .lbx .x{position:absolute;top:10px;right:10px;margin:0;float:none}
 
+.wtd{max-width:min(800px,100vw);width:100%;max-height:100svh;height:100svh;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:#0a090e}
+.wtd .wtb img{display:block;width:100%;height:auto}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 20px 40px;text-align:center;color:var(--dim);font-size:13px}
 </style>
 </head>
@@ -194,7 +196,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
   <nav class="tabs" aria-label="페이지">
     <a href="#home" data-p="home">홈</a><a href="#world" data-p="world">세계관</a><a href="#people" data-p="people">인물</a><a href="#beasts" data-p="beasts">마물</a>
   </nav>
-  <a class="cta" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">프롤로그 웹툰</a>
+  <button class="cta" data-wt>프롤로그 웹툰</button>
 </div></header>
 
 <main>
@@ -204,16 +206,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
       <div class="loc">엘디아 대륙 · 신성국 루미에르 · 마왕이 쓰러진 다음 겨울</div>
       <h1 class="title"><small>성녀님을 위해</small>회귀한다</h1>
       <p class="tag">마왕을 쓰러뜨린 성녀는 몸이 서서히 마석으로 굳어 간다.<br>그녀를 살리기 위해, 당신은 시간을 거슬러 돌아왔다.</p>
-      <div class="row"><a class="cta" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">프롤로그 웹툰 보기</a><a class="ghost" href="#people">인물 보기</a></div>
+      <div class="row"><button class="cta" data-wt>프롤로그 웹툰 보기</button><a class="ghost" href="#people">인물 보기</a></div>
     </div>
-    <a class="cover" href="https://shu2738.github.io/seongnyeo-webtoon/" target="_blank" rel="noopener">
-      <div class="lb">프롤로그 웹툰</div>
+    <button class="cover" data-wt aria-label="프롤로그 웹툰 보기">
       <div class="fr"><img src="img/cover.jpg" alt="성녀님을 위해 회귀한다 표지" width="640" height="960">
-      <div class="cap"><small>누르면 바로 열린다</small><b>프롤로그 웹툰</b></div></div>
-    </a>
+      </div><div class="cap"><b>프롤로그 웹툰</b><small>표지를 누르면 이 창에서 바로 볼 수 있어요</small></div>
+    </button>
   </div>
   <div class="sec">
-    <h3>여정이 시작되는 자리</h3>
+    <h3>시작 설정</h3>
     <div class="cards c2">
       <div class="box"><span class="pill">시작 설정</span><h4>본편</h4><p>성녀를 잃은 당신은 피의 여신 앞에 선다. 무엇을 대가로 내놓을지 고르는 그 순간부터, 두 번째 여정이 시작된다.</p></div>
       <div class="box acc"><span class="pill">시작 설정</span><h4>자유 설정</h4><p>누구로, 어디서, 어떤 순간부터 시작할지 전부 첫 입력으로 정한다. 정해진 시작 장면은 없다.</p></div>
@@ -222,7 +223,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </section>
 
 <section class="page" id="p-world">
-  <div class="ph"><div class="eye">세계관</div><h2>엘디아 대륙</h2><p>일곱 나라와 네 용의 영역. 지도의 표식이나 아래 이름을 누르면 그곳의 설명과 풍경, 주요 장소, 사는 인물을 볼 수 있다.</p></div>
+  <div class="ph"><div class="eye">세계관</div><h2>엘디아 대륙</h2><p>일곱 나라와 네 용의 영역. 지도의 표식이나 아래 이름을 누르면 그곳의 설명과 풍경, 주요 장소, 사는 인물을 볼 수 있어요.</p></div>
   <div class="world">
     <div><div class="mapbox"><img src="img/map.png" alt="엘디아 대륙 지도" width="1216" height="832"><div id="pins"></div></div><div class="chips" id="wchips"></div></div>
     <div class="panel" id="wpanel"></div>
@@ -230,7 +231,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </section>
 
 <section class="page" id="p-people">
-  <div class="ph"><div class="eye">인물</div><h2>엘디아에 남은 이름들</h2><p>카드를 누르면 감정별 일러스트를 넘겨 볼 수 있다. 이미지 왼쪽 아래 글자는 등급이다.</p></div>
+  <div class="ph"><div class="eye">인물</div><h2>인물 도감</h2><p>카드를 누르면 감정별 일러스트를 넘겨 볼 수 있어요. 이미지 왼쪽 아래 글자는 등급이에요.</p></div>
   <input class="search" id="q" type="search" placeholder="이름이나 직업으로 찾기" aria-label="이름이나 직업으로 찾기">
   <div class="chips" id="pchips"></div>
   <p class="count" id="pcount"></p>
@@ -238,7 +239,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </section>
 
 <section class="page" id="p-beasts">
-  <div class="ph"><div class="eye">마물</div><h2>대륙을 떠도는 것들</h2><p>카드를 누르면 크게 볼 수 있다.</p></div>
+  <div class="ph"><div class="eye">마물</div><h2>마물 도감</h2><p>여정 중에 마주치는 마물들이에요. 카드를 누르면 크게 볼 수 있어요.</p></div>
   <div class="chips" id="mchips"></div>
   <div class="mgrid" id="mgrid" style="margin-top:18px"></div>
 </section>
@@ -253,6 +254,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </dialog>
 <dialog id="lb" class="lbx" aria-label="크게 보기"><button class="x" id="lbX" aria-label="닫기">✕</button><img id="lbImg" alt=""></dialog>
 
+<dialog id="wt" class="wtd" aria-label="프롤로그 웹툰"><button class="x" id="wtX" aria-label="닫기">✕</button><div class="wtb"><img src="https://shu2738.github.io/seongnyeo-webtoon/p01.jpg" alt="프롤로그 1" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p02.jpg" alt="프롤로그 2" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p03.jpg" alt="프롤로그 3" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p04.jpg" alt="프롤로그 4" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p05.jpg" alt="프롤로그 5" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p06.jpg" alt="프롤로그 6" loading="lazy" width="800"></div></dialog>
 <footer>「성녀님을 위해 회귀한다」 세계관 기록 · 엘디아 대륙</footer>
 
 <script>
@@ -398,7 +400,7 @@ function renderPeople(){
   document.querySelectorAll('[data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
   $('pcount').textContent=`${list.length}명`;
   $('groups').innerHTML=NATIONS.map(n=>{const g=list.filter(c=>c[1]===n.id);if(!g.length)return'';
-    return `<div class="grp"><h3>${esc(n.n)}<span>${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${list.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="gb g${GRADE[c[0]]}">${GRADE[c[0]]}</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[4]||natOf(c))}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없다.</p>';
+    return `<div class="grp"><h3>${esc(n.n)}<span>${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${list.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="img/${c[0]}_base.png" alt="" loading="lazy"><span class="gb g${GRADE[c[0]]}">${GRADE[c[0]]}</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[4]||natOf(c))}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없어요.</p>';
 }
 $('groups').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openP(+b.dataset.i)});
 
@@ -429,6 +431,9 @@ function renderMons(){
 }
 $('mgrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const m=MONS.find(x=>x[0]===b.dataset.m);openLB(`img/mon_${m[0]}.webp`,m[1])}});
 
+const wt=$('wt');
+document.addEventListener('click',e=>{if(e.target.closest('[data-wt]')){wt.showModal();wt.scrollTop=0}});
+$('wtX').onclick=()=>wt.close();
 const lb=$('lb');
 function openLB(src,alt){$('lbImg').src=src;$('lbImg').alt=alt;lb.showModal()}
 $('lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
