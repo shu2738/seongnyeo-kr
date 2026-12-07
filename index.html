@@ -162,7 +162,7 @@ dialog{width:min(1180px,94vw);max-height:92svh;padding:0;border:1px solid var(--
 dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 .mod{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);max-height:92svh}
 .mod .pic{background:#03050b;display:flex;flex-direction:column;overflow:auto}
-.mod .pic img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain}
+.mod .pic img{display:block;width:100%;height:auto;max-height:72svh;aspect-ratio:1216/832;object-fit:contain}
 .emos{display:flex;flex-wrap:wrap;gap:6px;padding:16px}
 .emos .chip{min-height:36px;padding:0 14px;font-size:13px}
 .mod .info{background:linear-gradient(var(--bg2),#0a1022);padding:30px 28px;overflow:auto;position:relative}
@@ -184,7 +184,7 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 .maptools{display:flex;justify-content:center;margin-top:18px}
 .pmod{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-height:92svh}
 .pmod .pic{background:#03050b;overflow:auto}
-.pmod .pic>img{display:block;width:100%;height:auto;aspect-ratio:1216/832;object-fit:contain}
+.pmod .pic>img{display:block;width:100%;height:auto;max-height:72svh;aspect-ratio:1216/832;object-fit:contain}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:12px}
 .thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;position:relative}
 .thumbs button.on{border-color:var(--gold2)}
@@ -207,8 +207,8 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 .mc small{font-size:12px;color:var(--gold2)}
 .mc .grade,.pc .grade{position:absolute;top:10px;left:10px;z-index:1;min-width:26px;height:26px;display:grid;place-items:center;font:800 14px/1 var(--serif);border-radius:6px;border:1px solid #fff6;color:#fff;box-shadow:0 2px 8px #0008}
 .mc .grade.gS{background:linear-gradient(135deg,#f6d36b,#b8860b);color:#2a1a00}.mc .grade.gA{background:#b23b6a}.mc .grade.gB{background:#3b6fb2}.mc .grade.gC{background:#3f8a5a}.mc .grade.gD{background:#666b78}
-.lb{width:min(1216px,96vw);background:#000;border:1px solid var(--line2)}
-.lb img{display:block;width:100%;height:auto}
+.lb{width:fit-content;max-width:96vw;max-height:94svh;background:#000;border:1px solid var(--line2);overflow:hidden}
+.lb img{display:block;width:auto;height:auto;max-width:min(1216px,calc(96vw - 2px));max-height:calc(94svh - 2px);aspect-ratio:1216/832;object-fit:contain}
 .lb .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0008;color:var(--gold2);font-size:20px;cursor:pointer}
 @media(max-width:600px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc h3{font-size:15px}.mc small{font-size:10px}.mc .tx{padding:7px 9px 9px}.mc .grade{top:6px;left:6px;min-width:22px;height:22px;font-size:12px}.mc:hover{transform:none}}
 </style>
@@ -223,7 +223,7 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
   <div class="pmod">
     <div class="pic"><img id="pImg" alt=""><div class="thumbs" id="pThumbs"></div></div>
     <div class="info">
-      <button class="x" id="pClose" aria-label="닫기">✕</button>
+      <button class="x" id="pClose" aria-label="닫기" autofocus>✕</button>
       <small id="pSub"></small>
       <h3 id="pName"></h3>
       <p id="pDesc"></p>
@@ -236,7 +236,7 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
   <div class="mod">
     <div class="pic"><img id="dImg" alt=""><div class="emos" id="dEmos"></div></div>
     <div class="info">
-      <button class="x" id="dClose" aria-label="닫기">✕</button>
+      <button class="x" id="dClose" aria-label="닫기" autofocus>✕</button>
       <small id="dNation"></small>
       <h3 id="dName"></h3>
       <div class="badges" id="dBadges"></div>
