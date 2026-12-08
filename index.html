@@ -186,6 +186,7 @@ dialog::backdrop{background:rgba(5,3,10,.82);backdrop-filter:blur(4px)}
 
 .wtd{max-width:min(800px,100vw);width:100%;max-height:100svh;height:100svh;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:#0a090e}
 .wtd .wtb img{display:block;width:100%;height:auto}
+.wtd{padding:0;overflow:hidden}.wtd .wtb{height:100%}.wtd .wtb iframe{display:block;width:100%;height:100%;border:0;background:#0a090e}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 20px 40px;text-align:center;color:var(--dim);font-size:13px}
 </style>
 </head>
@@ -254,7 +255,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </dialog>
 <dialog id="lb" class="lbx" aria-label="크게 보기"><button class="x" id="lbX" aria-label="닫기">✕</button><img id="lbImg" alt=""></dialog>
 
-<dialog id="wt" class="wtd" aria-label="프롤로그 웹툰"><button class="x" id="wtX" aria-label="닫기">✕</button><div class="wtb"><img src="https://shu2738.github.io/seongnyeo-webtoon/p01.jpg" alt="프롤로그 1" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p02.jpg" alt="프롤로그 2" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p03.jpg" alt="프롤로그 3" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p04.jpg" alt="프롤로그 4" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p05.jpg" alt="프롤로그 5" loading="lazy" width="800"><img src="https://shu2738.github.io/seongnyeo-webtoon/p06.jpg" alt="프롤로그 6" loading="lazy" width="800"></div></dialog>
+<dialog id="wt" class="wtd" aria-label="프롤로그 웹툰"><button class="x" id="wtX" aria-label="닫기">✕</button><div class="wtb"><iframe src="prologue/" title="프롤로그 웹툰" loading="lazy"></iframe></div></dialog>
 <footer>「성녀님을 위해 회귀한다」 세계관 기록 · 엘디아 대륙</footer>
 
 <script>
